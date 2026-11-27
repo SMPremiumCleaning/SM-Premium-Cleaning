@@ -213,7 +213,7 @@
     <div class="week-total-banner">
       <h3 id="banner-week-title">Somatória Total da Semana</h3>
       <div class="totals-row">
-        <span>⏱️ Horas: <strong id="banner-total-hours" style="color:var(--primary);">0.0h</strong></span>
+        <span>⏱️ Horas: <strong id="banner-total-hours" style="color:var(--primary);">0h 00m</strong></span>
         <span>💰 Faturamento: <strong id="banner-total-value" style="color:var(--accent);">£0.00</strong></span>
       </div>
     </div>
@@ -561,6 +561,16 @@
       "Valerie": "8 Eden Park Close, Batheaston"
     };
 
+    // Função para formatar horas decimais (ex: 7.8) em "7h 48m"
+    function formatHoursToHM(decimalHours) {
+      if (isNaN(decimalHours) || decimalHours <= 0) return "0h 00m";
+      let totalMinutes = Math.round(decimalHours * 60);
+      let h = Math.floor(totalMinutes / 60);
+      let m = totalMinutes % 60;
+      let padM = m < 10 ? '0' + m : m;
+      return `${h}h ${padM}m`;
+    }
+
     function openMaps(clientName, event) {
       if (event) event.stopPropagation();
       const address = clientAddresses[clientName];
@@ -577,7 +587,6 @@
         const isExp = dayCol.classList.contains('day-expanded');
         if (arrow) arrow.innerText = isExp ? '▲' : '▼';
         
-        // Salvar estado no objeto de dados para persistir
         if (!appData.dayStates) appData.dayStates = {};
         appData.dayStates[`${appData.selectedWeekKey}_${dayKey}`] = isExp;
       }
@@ -610,7 +619,6 @@
       selectedWeekKey: autoSetup.weekKey,
       dayStates: {},
       teamMembers: [
-        { name: "Roberta", rate: 15, isOwner: false },
         { name: "Lorruama", rate: 12.21, isOwner: false },
         { name: "Victor Hugo", rate: 12.21, isOwner: false },
         { name: "Suzana", rate: 0, isOwner: true },
@@ -753,9 +761,8 @@
         let calcDate = getCalculatedDate(appData.selectedWeekKey, day, currentWeekOffset);
         let titleDisplay = (day === "outros") ? "Clientes Mensais / Outros" : day.charAt(0).toUpperCase() + day.slice(1) + `-feira (${calcDate.formatted.slice(0,5)})`;
 
-        // Estado do dia (aberto ou fechado por padrão)
         let stateKey = `${appData.selectedWeekKey}_${day}`;
-        let isDayExpanded = appData.dayStates[stateKey] === true; // Fechado por padrão, ou aberto se salvo como true
+        let isDayExpanded = appData.dayStates[stateKey] === true;
 
         let workerHoursDay = {};
         clients.forEach(c => {
@@ -768,7 +775,7 @@
           }
         });
 
-        let workerSummaryText = Object.keys(workerHoursDay).map(w => `<strong>${w}:</strong> ${workerHoursDay[w].toFixed(1)}h`).join(' | ');
+        let workerSummaryText = Object.keys(workerHoursDay).map(w => `<strong>${w}:</strong> ${formatHoursToHM(workerHoursDay[w])}`).join(' | ');
 
         let dayHtml = `
           <div class="day-column ${isDayExpanded ? 'day-expanded' : 'day-collapsed'}" id="day_col_${day}">
@@ -777,7 +784,7 @@
                 <span class="day-toggle-arrow">${isDayExpanded ? '▲' : '▼'}</span>
                 <span class="day-title">${titleDisplay}</span>
               </div>
-              <span class="day-stats">${totalHours.toFixed(1)}h</span>
+              <span class="day-stats">${formatHoursToHM(totalHours)}</span>
             </div>
             
             <div class="day-content-area">
@@ -794,7 +801,7 @@
           let timePerPersonText = "";
           if (numWorkers > 0) {
             let hoursPerPerson = (parseFloat(client.hours) || 0) / numWorkers;
-            timePerPersonText = `➔ ${hoursPerPerson.toFixed(2)}h na casa (${numWorkers} ${numWorkers === 1 ? 'pessoa' : 'pessoas'})`;
+            timePerPersonText = `➔ ${formatHoursToHM(hoursPerPerson)} na casa (${numWorkers} ${numWorkers === 1 ? 'pessoa' : 'pessoas'})`;
           }
 
           let isFixedMensal = fixedMensalClients.includes(client.name);
@@ -858,7 +865,7 @@
         container.innerHTML += dayHtml;
       });
 
-      document.getElementById('banner-total-hours').innerText = `${sumTotalHoursWeek.toFixed(1)}h`;
+      document.getElementById('banner-total-hours').innerText = formatHoursToHM(sumTotalHoursWeek);
       document.getElementById('banner-total-value').innerText = `£${sumTotalValueWeek.toFixed(2)}`;
     }
 
@@ -1096,7 +1103,7 @@
           <tr>
             <td><strong>${member.name}</strong> ${member.isOwner ? '👑' : ''}</td>
             <td>${member.isOwner ? 'Empresa' : '£' + member.rate.toFixed(2)}</td>
-            <td><strong>${h.toFixed(2)}h</strong></td>
+            <td><strong>${formatHoursToHM(h)}</strong></td>
             <td><strong style="color:var(--primary); font-size:15px;">£${v.toFixed(2)}</strong></td>
           </tr>
         `;
@@ -1160,7 +1167,7 @@
           <tr>
             <td><strong>${member.name}</strong> ${member.isOwner ? '👑' : ''}</td>
             <td>${rateDisplay}</td>
-            <td>${h.toFixed(2)}h</td>
+            <td>${formatHoursToHM(h)}</td>
             <td><strong style="color:var(--primary)">£${p.toFixed(2)}</strong></td>
           </tr>
         `;
@@ -1208,14 +1215,14 @@
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#f3e8ff; margin-bottom:6px; background:#1e1035; padding:8px 10px; border-radius:6px;">
             <span>👤 <strong>${name}</strong> (${st.count} limpezas este mês)</span>
-            <span>⏱️ ${st.hours.toFixed(1)}h | <strong>£${st.value.toFixed(2)}</strong></span>
+            <span>⏱️ ${formatHoursToHM(st.hours)} | <strong>£${st.value.toFixed(2)}</strong></span>
           </div>
         `;
       }).join('');
 
       mensalDiv.innerHTML = mensalHTML + `
         <div style="margin-top:10px; padding-top:8px; border-top:1px dashed #a855f7; font-size:14px; color:#fff; display:flex; justify-content:space-between;">
-          <span>⏱️ Horas do Mês: <strong>${totalMensalGeralHoras.toFixed(1)}h</strong></span>
+          <span>⏱️ Horas do Mês: <strong>${formatHoursToHM(totalMensalGeralHoras)}</strong></span>
           <strong style="color:#c084fc;">Faturamento Mês: £${totalMensalGeralVal.toFixed(2)}</strong>
         </div>
       `;
