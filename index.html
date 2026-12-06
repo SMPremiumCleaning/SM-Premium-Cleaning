@@ -30,7 +30,6 @@
     nav.tabs button { flex: 1; padding: 10px; border: none; background: transparent; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--text-muted); border-radius: 8px; white-space: nowrap; }
     nav.tabs button.active { color: #fff; background: var(--primary); }
 
-    /* SELETOR DE ROTAS NO TOPO */
     .route-selector-bar { display: flex; background: #1e293b; padding: 6px; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--primary); gap: 6px; }
     .btn-route { flex: 1; padding: 10px; border: none; background: transparent; cursor: pointer; font-weight: 700; font-size: 13px; color: var(--text-muted); border-radius: 8px; text-align: center; }
     .btn-route.active { color: #0f172a; background: var(--primary); }
@@ -44,7 +43,6 @@
     .btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: #334155; cursor: pointer; font-size: 13px; color: #fff; font-weight: 600; }
     .btn-primary { background: var(--primary); color: #0f172a; border: none; width: 100%; padding: 12px; font-size: 15px; font-weight: 700; border-radius: 8px; }
 
-    /* BANNER DE SOMATÓRIA TOTAL DA SEMANA */
     .week-total-banner { background: linear-gradient(135deg, #1e3a5f, #0f172a); border: 1px solid var(--primary); border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: center; }
     .week-total-banner h3 { font-size: 14px; color: var(--primary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
     .week-total-banner .totals-row { display: flex; justify-content: space-around; font-size: 14px; margin-top: 8px; font-weight: bold; color: #fff; }
@@ -66,7 +64,6 @@
 
     .day-workers-summary { font-size: 11px; color: var(--accent); margin-bottom: 12px; background: #0f172a; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-color); }
 
-    /* CARTÃO EXPANSÍVEL (ACORDEÃO DE CLIENTES) */
     .card { background: #0f172a; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; margin-bottom: 8px; transition: all 0.2s ease; }
     .card-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .client-title-row { display: flex; align-items: center; gap: 8px; }
@@ -106,12 +103,10 @@
     .section-box { background: #1e293b; border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
     .pay-cycle-box { background: #1e3a5f; border: 1px solid var(--primary); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
 
-    /* MODAL / POPUP DE NOVO CLIENTE */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px; }
     .modal-content { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; width: 100%; max-width: 400px; }
     .modal-title { font-size: 18px; font-weight: bold; color: var(--primary); margin-bottom: 14px; text-align: center; }
 
-    /* VISITAS */
     .form-group { margin-bottom: 14px; }
     .form-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; display: block; letter-spacing: 0.5px; }
     .form-input, .form-textarea { width: 100%; padding: 10px; background: #0f172a; border: 1px solid var(--border-color); border-radius: 6px; color: #fff; font-size: 14px; }
@@ -138,7 +133,6 @@
     .history-month-title { color: var(--accent); font-size: 15px; font-weight: 700; margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; }
   </style>
 
-  <!-- FIREBASE SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
@@ -149,7 +143,6 @@
     <div id="sync-status" style="font-size: 11px; color: var(--primary); margin-top: 4px;">🔄 Conectando em tempo real...</div>
   </header>
 
-  <!-- SELETOR DE ROTAS NO TOPO -->
   <div class="route-selector-bar">
     <button class="btn-route active" id="btn-rota-1" onclick="switchRoute('rota1')">📍 Rota Principal</button>
     <button class="btn-route" id="btn-rota-2" onclick="switchRoute('rota2')">📍 Rota 2 (Nova)</button>
@@ -163,16 +156,13 @@
     <button onclick="switchTab('backup')">Backup</button>
   </nav>
 
-  <!-- MODAL DE NOVO AGENDAMENTO (COM DIAS CLICÁVEIS) -->
   <div id="modal-novo-cliente" class="modal-overlay">
     <div class="modal-content">
       <div class="modal-title">Novo Agendamento</div>
-      
       <div class="form-group">
         <label class="form-label">NOME DO CLIENTE</label>
         <input type="text" id="modal-cli-nome" class="form-input" placeholder="Ex: Ana Souza">
       </div>
-
       <div class="form-group">
         <label class="form-label">DIA DA SEMANA</label>
         <div class="toggle-group" id="modal-dia-toggle">
@@ -184,7 +174,6 @@
           <button class="toggle-btn" onclick="setModalDia('outros', this)">Outros</button>
         </div>
       </div>
-
       <div class="form-row">
         <div class="form-col">
           <label class="form-label">DURAÇÃO (H)</label>
@@ -195,7 +184,6 @@
           <input type="number" id="modal-cli-value" class="form-input" value="63">
         </div>
       </div>
-
       <div style="display: flex; gap: 10px; margin-top: 16px;">
         <button class="btn" style="flex:1;" onclick="closeModalNovoCliente()">Cancelar</button>
         <button class="btn btn-primary" style="flex:1;" onclick="salvarNovoClienteModal()">Salvar</button>
@@ -203,7 +191,6 @@
     </div>
   </div>
 
-  <!-- ABA AGENDA -->
   <div id="tab-agenda">
     <div class="controls-bar">
       <div class="week-navigator">
@@ -220,7 +207,6 @@
       <button class="btn btn-primary" onclick="openModalNovoCliente()">+ Novo Agendamento</button>
     </div>
 
-    <!-- BANNER DE SOMATÓRIA TOTAL DA SEMANA SELECIONADA -->
     <div class="week-total-banner">
       <h3 id="banner-week-title">Somatória Total da Semana</h3>
       <div class="totals-row">
@@ -232,7 +218,6 @@
     <div class="days-grid" id="days-container"></div>
   </div>
 
-  <!-- ABA EQUIPE -->
   <div id="tab-equipe" style="display:none;">
     <div class="section-box">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -275,7 +260,6 @@
     </div>
   </div>
 
-  <!-- ABA VISITAS -->
   <div id="tab-visitas" style="display:none;">
     <div class="section-box" style="position: relative;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
@@ -432,7 +416,6 @@
     </div>
   </div>
 
-  <!-- ABA FINANCEIRO -->
   <div id="tab-financeiro" style="display:none;">
     <div class="mensal-box">
       <h3 style="color: #c084fc; margin-bottom: 8px;">🗓 Clientes Mensais (Bernadette & Bushra)</h3>
@@ -452,7 +435,6 @@
     </div>
   </div>
 
-  <!-- ABA BACKUP -->
   <div id="tab-backup" style="display:none;">
     <div class="section-box">
       <h3 style="color: var(--primary); margin-bottom: 12px;">Gerenciamento de Dados</h3>
@@ -480,11 +462,120 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // Gerenciamento de Rotas no Firebase e LocalStorage
+    // Mantendo a rota original como padrao para resgatar os dados salvos no Firebase
     let currentRoute = localStorage.getItem('sm_cleaners_current_route') || 'rota1';
-    let appDataRef = db.ref(`sm_cleaners_app_data_${currentRoute}`);  const baseSemana1Start = new Date(2026, 9, 26);  function calculateAutomaticWeekOffsetAndType() { let now = new Date(); now.setHours(0,0,0,0); let diffTime = now.getTime() - baseSemana1Start.getTime(); let diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)); let diffWeeks = Math.floor(diffDays / 7);  let offset = Math.floor(diffWeeks / 2) * 2; let remainder = diffWeeks \% 2;  let weekKey = "semana1"; if (remainder !== 0) { weekKey = "semana2"; offset = offset + (remainder > 0 ? 1 : -1); }  return { offset: diffWeeks, weekKey: (diffWeeks \% 2 === 0 ? "semana1" : "semana2") }; }  let autoSetup = calculateAutomaticWeekOffsetAndType(); let currentWeekOffset = autoSetup.offset;  const fixedMensalClients = ["Bernadette", "Bushra"]; let visitForm = { diaSemana: 'segunda', frequencia: 'Semanal', escritorio: false, home: false, pet: false, criancas: false, quartos: 0, lavabo: 0, salas: 0, bathrooms: [{ type: 'Shower' }], piso: 'Piso' };  let modalSelectedDia = 'segunda';  const clientAddresses = { "Bernadette": "York Place, BA15PU", "Bushra": "29 Meadow Park, Batheaston", "Jessica": "2 Rowlands Close, Bathford", "Katrina": "110 High Street, Bathford", "Rachel Nova": "19 Loves lane, Trowbridge", "Rachel Fazendinha": "The walled gardens, Bradford on Avon", "Jeanette": "25 Greenland Mills, Bradford on Avon", "Rhiannon": "4 The Copse, Batheaston", "Sasha": "High Street, Bathampton", "Phoebe": "4 Kennet Park, Bathampton", "Georgie": "Mount Pleasant, High Street, Bathampton", "Rod": "63 Holcombe Close, Bathampton", "Lindsay": "57 Holcombe Close", "Caroline": "3 Sladesbrook Close, Bradford on Avon", "Tom": "19 St Laurence Road, Bradford on Avon", "Ella": "142 Bath Road, Bradford on Avon", "Jo": "6 Dunsford Place, Bathwick", "Katie Claverton": "9A The Glebe House, Claverton Down", "Angie": "20 Royal Crescent", "Jaime": "Colworth, The Avenue", "Katherine": "15 Crowe hill", "Anne Marie": "36 Hampton View, Bath", "Emma": "Woodcote, Bathampton Lane, Bathampton", "Gemma": "5 Wallace Road", "Ian": "Orchard-Lea, Compton Dando", "Anne": "Sarat, Compton Dando", "Lynne": "Whispers, Hunstrete Lane", "Arabee": "18 St James Square, Bath", "Laura": "4 Dunsford Place", "Julia": "29 Midford Lane", "Pippa": "The Coach House, BA14AS", "Chris": "32 Rockliffe Road", "Tim": "7 Porlock Road", "Rob": "4 Fox Hill, Bath", "James": "3 Rockliffe Road", "Jacqueline": "19 Coppice Hill, Bradford on Avon", "Carol": "14 Woolley Terrace, Bradford on Avon", "Brent": "61 Holcombe Close, Bathampton", "Vanya": "9 Kennet Park, Bathampton", "Sarah": "44 Salisbury Road", "Rachel Porquinho": "131 Penn Hill Road, Bath", "Lucia": "25 Winchester Road, Bath", "Sean": "53 Wellsway, Bath", "Jane": "3 Dunsford Place, Bathwick", "Susie": "50 Midsummer Buildings, Bath", "Morwenna": "12 Avoncliff Square, Avoncliff", "Valerie": "8 Eden Park Close, Batheaston" };  function formatHoursToHM(decimalHours) { if (isNaN(decimalHours) \vert{}\vert{} decimalHours <= 0) return "0h 00m"; let totalMinutes = Math.round(decimalHours * 60); let h = Math.floor(totalMinutes / 60); let m = totalMinutes \% 60; let padM = m < 10 ? '0' + m : m; return `${h}h ${padM}m`; }  function switchRoute(routeKey) { currentRoute = routeKey; localStorage.setItem('sm_cleaners_current_route', routeKey);  document.getElementById('btn-rota-1').className = (routeKey === 'rota1') ? 'btn-route active' : 'btn-route'; document.getElementById('btn-rota-2').className = (routeKey === 'rota2') ? 'btn-route active' : 'btn-route';  appDataRef = db.ref(`sm_cleaners_app_data_${currentRoute}`);
+    let getDbPath = (route) => route === 'rota2' ? 'sm_cleaners_app_data_rota2' : 'sm_cleaners_app_data';
+    let appDataRef = db.ref(getDbPath(currentRoute));
+
+    const baseSemana1Start = new Date(2026, 9, 26); 
+    
+    function calculateAutomaticWeekOffsetAndType() {
+      let now = new Date();
+      now.setHours(0,0,0,0);
+      let diffTime = now.getTime() - baseSemana1Start.getTime();
+      let diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      let diffWeeks = Math.floor(diffDays / 7);
       
-      // Carregar dados da nova rota
+      let offset = Math.floor(diffWeeks / 2) * 2;
+      let remainder = diffWeeks % 2;
+      
+      let weekKey = "semana1";
+      if (remainder !== 0) {
+        weekKey = "semana2";
+        offset = offset + (remainder > 0 ? 1 : -1);
+      }
+      
+      return { offset: diffWeeks, weekKey: (diffWeeks % 2 === 0 ? "semana1" : "semana2") };
+    }
+
+    let autoSetup = calculateAutomaticWeekOffsetAndType();
+    let currentWeekOffset = autoSetup.offset;
+
+    const fixedMensalClients = ["Bernadette", "Bushra"];
+    let visitForm = { 
+      diaSemana: 'segunda',
+      frequencia: 'Semanal', 
+      escritorio: false, 
+      home: false, 
+      pet: false, 
+      criancas: false, 
+      quartos: 0, 
+      lavabo: 0, 
+      salas: 0, 
+      bathrooms: [{ type: 'Shower' }], 
+      piso: 'Piso' 
+    };
+
+    let modalSelectedDia = 'segunda';
+
+    const clientAddresses = {
+      "Bernadette": "York Place, BA15PU",
+      "Bushra": "29 Meadow Park, Batheaston",
+      "Jessica": "2 Rowlands Close, Bathford",
+      "Katrina": "110 High Street, Bathford",
+      "Rachel Nova": "19 Loves lane, Trowbridge",
+      "Rachel Fazendinha": "The walled gardens, Bradford on Avon",
+      "Jeanette": "25 Greenland Mills, Bradford on Avon",
+      "Rhiannon": "4 The Copse, Batheaston",
+      "Sasha": "High Street, Bathampton",
+      "Phoebe": "4 Kennet Park, Bathampton",
+      "Georgie": "Mount Pleasant, High Street, Bathampton",
+      "Rod": "63 Holcombe Close, Bathampton",
+      "Lindsay": "57 Holcombe Close",
+      "Caroline": "3 Sladesbrook Close, Bradford on Avon",
+      "Tom": "19 St Laurence Road, Bradford on Avon",
+      "Ella": "142 Bath Road, Bradford on Avon",
+      "Jo": "6 Dunsford Place, Bathwick",
+      "Katie Claverton": "9A The Glebe House, Claverton Down",
+      "Angie": "20 Royal Crescent",
+      "Jaime": "Colworth, The Avenue",
+      "Katherine": "15 Crowe hill",
+      "Anne Marie": "36 Hampton View, Bath",
+      "Emma": "Woodcote, Bathampton Lane, Bathampton",
+      "Gemma": "5 Wallace Road",
+      "Ian": "Orchard-Lea, Compton Dando",
+      "Anne": "Sarat, Compton Dando",
+      "Lynne": "Whispers, Hunstrete Lane",
+      "Arabee": "18 St James Square, Bath",
+      "Laura": "4 Dunsford Place",
+      "Julia": "29 Midford Lane",
+      "Pippa": "The Coach House, BA14AS",
+      "Chris": "32 Rockliffe Road",
+      "Tim": "7 Porlock Road",
+      "Rob": "4 Fox Hill, Bath",
+      "James": "3 Rockliffe Road",
+      "Jacqueline": "19 Coppice Hill, Bradford on Avon",
+      "Carol": "14 Woolley Terrace, Bradford on Avon",
+      "Brent": "61 Holcombe Close, Bathampton",
+      "Vanya": "9 Kennet Park, Bathampton",
+      "Sarah": "44 Salisbury Road",
+      "Rachel Porquinho": "131 Penn Hill Road, Bath",
+      "Lucia": "25 Winchester Road, Bath",
+      "Sean": "53 Wellsway, Bath",
+      "Jane": "3 Dunsford Place, Bathwick",
+      "Susie": "50 Midsummer Buildings, Bath",
+      "Morwenna": "12 Avoncliff Square, Avoncliff",
+      "Valerie": "8 Eden Park Close, Batheaston"
+    };
+
+    function formatHoursToHM(decimalHours) {
+      if (isNaN(decimalHours) || decimalHours <= 0) return "0h 00m";
+      let totalMinutes = Math.round(decimalHours * 60);
+      let h = Math.floor(totalMinutes / 60);
+      let m = totalMinutes % 60;
+      let padM = m < 10 ? '0' + m : m;
+      return `${h}h ${padM}m`;
+    }
+
+    function switchRoute(routeKey) {
+      currentRoute = routeKey;
+      localStorage.setItem('sm_cleaners_current_route', routeKey);
+      
+      document.getElementById('btn-rota-1').className = (routeKey === 'rota1') ? 'btn-route active' : 'btn-route';
+      document.getElementById('btn-rota-2').className = (routeKey === 'rota2') ? 'btn-route active' : 'btn-route';
+
+      appDataRef = db.ref(getDbPath(currentRoute));
+      
       appDataRef.once('value').then((snapshot) => {
         const val = snapshot.val();
         if (val && Object.keys(val).length > 0) {
@@ -503,11 +594,64 @@
     function openMaps(clientName, event) {
       if (event) event.stopPropagation();
       const address = clientAddresses[clientName];
-      if (address) window.open(`https://maps.apple.com/?q=${encodeURIComponent(address)}`, '_blank'); else alert(`Endereço de ${clientName} não encontrado.`);
+      if (address) window.open(`https://maps.apple.com/?q=${encodeURIComponent(address)}`, '_blank');
+      else alert(`Endereço de ${clientName} não encontrado.`);
     }
 
     function toggleDayExpand(dayKey) {
-      const dayCol = document.getElementById(`day_col_${dayKey}`); if (dayCol) { dayCol.classList.toggle('day-expanded'); dayCol.classList.toggle('day-collapsed'); const arrow = dayCol.querySelector('.day-toggle-arrow'); const isExp = dayCol.classList.contains('day-expanded'); if (arrow) arrow.innerText = isExp ? '▲' : '▼';  if (!appData.dayStates) appData.dayStates = {}; appData.dayStates[`${appData.selectedWeekKey}_${dayKey}`] = isExp; } }  function toggleCardExpand(cardId) { const cardEl = document.getElementById(cardId); if (cardEl) { cardEl.classList.toggle('expanded'); const arrowEl = cardEl.querySelector('.toggle-arrow'); if (arrowEl) arrowEl.innerText = cardEl.classList.contains('expanded') ? '▲' : '▼'; } }  function getCalculatedDate(weekKey, dayName, offset = 0) { let base = new Date(baseSemana1Start); let dayAdd = 0; const dayOffsetMap = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 }; if (dayOffsetMap[dayName] !== undefined) dayAdd = dayOffsetMap[dayName]; if (weekKey === 'semana2') dayAdd += 7;  base.setDate(base.getDate() + dayAdd + (offset * 7)); let yyyy = base.getFullYear(); let mm = String(base.getMonth() + 1).padStart(2, '0'); let dd = String(base.getDate()).padStart(2, '0'); return { ISO: `${yyyy}-${mm}-${dd}`, formatted: `${dd}/${mm}/${yyyy}` }; }  const exactListData = { selectedWeekKey: autoSetup.weekKey, dayStates: {}, teamMembers: [ { name: "Lorruama", rate: 12.21, isOwner: false }, { name: "Victor Hugo", rate: 12.21, isOwner: false }, { name: "Suzana", rate: 0, isOwner: true }, { name: "Márcio", rate: 0, isOwner: true } ], visits: [], weeks: { semana1: { segunda: [], terca: [], quarta: [], quinta: [], sexta: [] }, semana2: { segunda: [], terca: [], quarta: [], quinta: [], sexta: [] } } };  let localSaved = localStorage.getItem(`sm_cleaners_app_data_${currentRoute}`) || localStorage.getItem('appData');
+      const dayCol = document.getElementById(`day_col_${dayKey}`);
+      if (dayCol) {
+        dayCol.classList.toggle('day-expanded');
+        dayCol.classList.toggle('day-collapsed');
+        const arrow = dayCol.querySelector('.day-toggle-arrow');
+        const isExp = dayCol.classList.contains('day-expanded');
+        if (arrow) arrow.innerText = isExp ? '▲' : '▼';
+        
+        if (!appData.dayStates) appData.dayStates = {};
+        appData.dayStates[`${appData.selectedWeekKey}_${dayKey}`] = isExp;
+      }
+    }
+
+    function toggleCardExpand(cardId) {
+      const cardEl = document.getElementById(cardId);
+      if (cardEl) {
+        cardEl.classList.toggle('expanded');
+        const arrowEl = cardEl.querySelector('.toggle-arrow');
+        if (arrowEl) arrowEl.innerText = cardEl.classList.contains('expanded') ? '▲' : '▼';
+      }
+    }
+
+    function getCalculatedDate(weekKey, dayName, offset = 0) {
+      let base = new Date(baseSemana1Start);
+      let dayAdd = 0;
+      const dayOffsetMap = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 };
+      if (dayOffsetMap[dayName] !== undefined) dayAdd = dayOffsetMap[dayName];
+      if (weekKey === 'semana2') dayAdd += 7;
+
+      base.setDate(base.getDate() + dayAdd + (offset * 7));
+      let yyyy = base.getFullYear();
+      let mm = String(base.getMonth() + 1).padStart(2, '0');
+      let dd = String(base.getDate()).padStart(2, '0');
+      return { ISO: `${yyyy}-${mm}-${dd}`, formatted: `${dd}/${mm}/${yyyy}` };
+    }
+
+    const exactListData = {
+      selectedWeekKey: autoSetup.weekKey,
+      dayStates: {},
+      teamMembers: [
+        { name: "Lorruama", rate: 12.21, isOwner: false },
+        { name: "Victor Hugo", rate: 12.21, isOwner: false },
+        { name: "Suzana", rate: 0, isOwner: true },
+        { name: "Márcio", rate: 0, isOwner: true }
+      ],
+      visits: [],
+      weeks: {
+        semana1: { segunda: [], terca: [], quarta: [], quinta: [], sexta: [] },
+        semana2: { segunda: [], terca: [], quarta: [], quinta: [], sexta: [] }
+      }
+    };
+
+    let localSaved = localStorage.getItem('sm_cleaners_app_data') || localStorage.getItem('appData');
     let appData = localSaved ? JSON.parse(localSaved) : exactListData;
     if (!appData.selectedWeekKey) appData.selectedWeekKey = autoSetup.weekKey;
     if (!appData.dayStates) appData.dayStates = {};
@@ -520,7 +664,19 @@
           appData = val;
           if (!appData.selectedWeekKey) appData.selectedWeekKey = autoSetup.weekKey;
           if (!appData.dayStates) appData.dayStates = {};
-          localStorage.setItem(`sm_cleaners_app_data_${currentRoute}`, JSON.stringify(appData)); document.getElementById('sync-status').innerText = '🟢 Conectado em Tempo Real (Firebase)'; } else { saveData(); } renderAll(); }); }  setupFirebaseListener();  function saveData() { localStorage.setItem(`sm_cleaners_app_data_${currentRoute}`, JSON.stringify(appData));
+          localStorage.setItem('sm_cleaners_app_data', JSON.stringify(appData));
+          document.getElementById('sync-status').innerText = '🟢 Conectado em Tempo Real (Firebase)';
+        } else {
+          saveData();
+        }
+        renderAll();
+      });
+    }
+
+    setupFirebaseListener();
+
+    function saveData() {
+      localStorage.setItem('sm_cleaners_app_data', JSON.stringify(appData));
       if (typeof appDataRef !== 'undefined' && appDataRef) {
         appDataRef.set(appData);
       }
@@ -543,56 +699,4 @@
 
     function updateCycleLabel() {
       let segDate = getCalculatedDate(appData.selectedWeekKey, 'segunda', currentWeekOffset);
-      let sexDate = getCalculatedDate(appData.selectedWeekKey, 'sexta', currentWeekOffset);
-      document.getElementById('current-cycle-label').innerText = `${segDate.formatted.slice(0,5)} até ${sexDate.formatted.slice(0,5)}`;
-      document.getElementById('banner-week-title').innerText = `Resumo Total da ${appData.selectedWeekKey === 'semana1' ? 'Semana 1' : appData.selectedWeekKey === 'semana2' ? 'Semana 2' : 'Outros/Mensal'}`; }  function updateWeekSelectorUI() { document.querySelectorAll('.week-selector button').forEach(btn => btn.classList.remove('active')); if (appData.selectedWeekKey === 'semana1') document.getElementById('sub-sem1').classList.add('active'); if (appData.selectedWeekKey === 'semana2') document.getElementById('sub-sem2').classList.add('active'); if (appData.selectedWeekKey === 'outros') document.getElementById('sub-outros').classList.add('active'); }  function selectWeek(weekKey) { appData.selectedWeekKey = weekKey; saveData(); renderAll(); }  function calculateEndTime(startTimeStr, totalHours, numPeople) { if (!startTimeStr) return ""; let parts = startTimeStr.split(":"); if (parts.length < 2) return ""; let startH = parseInt(parts[0]) \vert{}\vert{} 0; let startM = parseInt(parts[1]) \vert{}\vert{} 0; let people = numPeople > 0 ? numPeople : 1; let actualDurationHours = (parseFloat(totalHours) \vert{}\vert{} 0) / people; let durationMinutes = Math.round(actualDurationHours * 60); let totalStartMinutes = startH * 60 + startM + durationMinutes; let endH = Math.floor(totalStartMinutes / 60) \% 24; let endM = totalStartMinutes \% 60; let pad = (n) => n.toString().padStart(2, '0'); return `${pad(endH)}:${pad(endM)}`; }  function renderAgenda() { const container = document.getElementById('days-container'); container.innerHTML = '';  const currentWeekObj = appData.weeks[appData.selectedWeekKey] \vert{}\vert{} {}; const dayKeys = (appData.selectedWeekKey === 'outros') ? ["outros"] : ["segunda", "terca", "quarta", "quinta", "sexta"];  let sumTotalHoursWeek = 0; let sumTotalValueWeek = 0;  dayKeys.forEach(day => { const clients = currentWeekObj[day] \vert{}\vert{} []; let totalHours = clients.reduce((acc, c) => acc + (parseFloat(c.hours) \vert{}\vert{} 0), 0); let totalValue = clients.reduce((acc, c) => acc + (parseFloat(c.value) \vert{}\vert{} 0), 0);  sumTotalHoursWeek += totalHours; sumTotalValueWeek += totalValue;  let calcDate = getCalculatedDate(appData.selectedWeekKey, day, currentWeekOffset); let titleDisplay = (day === "outros") ? "Clientes Mensais / Outros" : day.charAt(0).toUpperCase() + day.slice(1) + `-feira (${calcDate.formatted.slice(0,5)})`;
-
-        let stateKey = `${appData.selectedWeekKey}_${day}`;
-        let isDayExpanded = appData.dayStates[stateKey] === true;
-
-        let workerHoursDay = {};
-        clients.forEach(c => {
-          let assigned = c.workers || [];
-          if (assigned.length > 0) {
-            let hPerPerson = (parseFloat(c.hours) || 0) / assigned.length;
-            assigned.forEach(w => {
-              workerHoursDay[w] = (workerHoursDay[w] || 0) + hPerPerson;
-            });
-          }
-        });
-
-        let workerSummaryText = Object.keys(workerHoursDay).map(w => `<strong>${w}:</strong>${formatHoursToHM(workerHoursDay[w])}`).join(' | ');
-
-        let dayHtml = `
-          <div class="day-column ${isDayExpanded ? 'day-expanded' : 'day-collapsed'}" id="day_col_${day}">
-            <div class="day-header" onclick="toggleDayExpand('${day}')">
-              <div class="day-title-container">
-                <span class="day-toggle-arrow">${isDayExpanded ? '▲' : '▼'}</span>
-                <span class="day-title">${titleDisplay}</span>
-              </div>
-              <span class="day-stats">${formatHoursToHM(totalHours)}</span>
-            </div>
-            
-            <div class="day-content-area">
-              ${workerSummaryText ? `<div class="day-workers-summary">👥 <strong>Horas do dia:</strong> ${workerSummaryText}</div>` : ''}
-        `;
-
-        clients.forEach((client, idx) => {
-          let numWorkers = (client.workers || []).length;
-          let computedEnd = calculateEndTime(client.horario, client.hours, numWorkers);
-          if (computedEnd && (!client.horarioFim || client.autoTime !== false)) {
-            client.horarioFim = computedEnd;
-          }
-
-          let timePerPersonText = "";
-          if (numWorkers > 0) {
-            let hoursPerPerson = (parseFloat(client.hours) || 0) / numWorkers;
-            timePerPersonText = `➔ ${formatHoursToHM(hoursPerPerson)} na casa (${numWorkers}${numWorkers === 1 ? 'pessoa' : 'pessoas'})`;
-          }
-
-          let isFixedMensal = fixedMensalClients.includes(client.name);
-          let cardDomId = `card_${day}_${idx}`;
-          let isExpanded = client.expanded !== false;
-
-          dayHtml += `
-            <div class="card ${isExpanded ? 'expanded' : ''}" id="${card
+      let sexDate = get
