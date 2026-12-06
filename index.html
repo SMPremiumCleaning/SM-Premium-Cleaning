@@ -484,4 +484,675 @@
         offset = offset + (remainder > 0 ? 1 : -1);
       }
       
-      return { offset: diffWeeks, weekKey: (diffWeeks %
+      return { offset: diffWeeks, weekKey: (diffWeeks % 2 === 0 ? "semana1" : "semana2") };
+    }
+
+    let autoSetup = calculateAutomaticWeekOffsetAndType();
+    let currentWeekOffset = autoSetup.offset;
+
+    const fixedMensalClients = ["Bernadette", "Bushra"];
+    let visitForm = { 
+      diaSemana: 'segunda',
+      frequencia: 'Semanal', 
+      escritorio: false, 
+      home: false, 
+      pet: false, 
+      criancas: false, 
+      quartos: 0, 
+      lavabo: 0, 
+      salas: 0, 
+      bathrooms: [{ type: 'Shower' }], 
+      piso: 'Piso' 
+    };
+
+    let modalSelectedDia = 'segunda';
+
+    const clientAddresses = {
+      "Bernadette": "York Place, BA15PU",
+      "Bushra": "29 Meadow Park, Batheaston",
+      "Jessica": "2 Rowlands Close, Bathford",
+      "Katrina": "110 High Street, Bathford",
+      "Rachel Nova": "19 Loves lane, Trowbridge",
+      "Rachel Fazendinha": "The walled gardens, Bradford on Avon",
+      "Jeanette": "25 Greenland Mills, Bradford on Avon",
+      "Rhiannon": "4 The Copse, Batheaston",
+      "Sasha": "High Street, Bathampton",
+      "Phoebe": "4 Kennet Park, Bathampton",
+      "Georgie": "Mount Pleasant, High Street, Bathampton",
+      "Rod": "63 Holcombe Close, Bathampton",
+      "Lindsay": "57 Holcombe Close",
+      "Caroline": "3 Sladesbrook Close, Bradford on Avon",
+      "Tom": "19 St Laurence Road, Bradford on Avon",
+      "Ella": "142 Bath Road, Bradford on Avon",
+      "Jo": "6 Dunsford Place, Bathwick",
+      "Katie Claverton": "9A The Glebe House, Claverton Down",
+      "Angie": "20 Royal Crescent",
+      "Jaime": "Colworth, The Avenue",
+      "Katherine": "15 Crowe hill",
+      "Anne Marie": "36 Hampton View, Bath",
+      "Emma": "Woodcote, Bathampton Lane, Bathampton",
+      "Gemma": "5 Wallace Road",
+      "Ian": "Orchard-Lea, Compton Dando",
+      "Anne": "Sarat, Compton Dando",
+      "Lynne": "Whispers, Hunstrete Lane",
+      "Arabee": "18 St James Square, Bath",
+      "Laura": "4 Dunsford Place",
+      "Julia": "29 Midford Lane",
+      "Pippa": "The Coach House, BA14AS",
+      "Chris": "32 Rockliffe Road",
+      "Tim": "7 Porlock Road",
+      "Rob": "4 Fox Hill, Bath",
+      "James": "3 Rockliffe Road",
+      "Jacqueline": "19 Coppice Hill, Bradford on Avon",
+      "Carol": "14 Woolley Terrace, Bradford on Avon",
+      "Brent": "61 Holcombe Close, Bathampton",
+      "Vanya": "9 Kennet Park, Bathampton",
+      "Sarah": "44 Salisbury Road",
+      "Rachel Porquinho": "131 Penn Hill Road, Bath",
+      "Lucia": "25 Winchester Road, Bath",
+      "Sean": "53 Wellsway, Bath",
+      "Jane": "3 Dunsford Place, Bathwick",
+      "Susie": "50 Midsummer Buildings, Bath",
+      "Morwenna": "12 Avoncliff Square, Avoncliff",
+      "Valerie": "8 Eden Park Close, Batheaston"
+    };
+
+    function formatHoursToHM(decimalHours) {
+      if (isNaN(decimalHours) || decimalHours <= 0) return "0h 00m";
+      let totalMinutes = Math.round(decimalHours * 60);
+      let h = Math.floor(totalMinutes / 60);
+      let m = totalMinutes % 60;
+      let padM = m < 10 ? '0' + m : m;
+      return `${h}h ${padM}m`;
+    }
+
+    function switchRoute(routeKey) {
+      currentRoute = routeKey;
+      localStorage.setItem('sm_cleaners_current_route', routeKey);
+      
+      document.getElementById('btn-rota-1').className = (routeKey === 'rota1') ? 'btn-route active' : 'btn-route';
+      document.getElementById('btn-rota-2').className = (routeKey === 'rota2') ? 'btn-route active' : 'btn-route';
+
+      appDataRef = db.ref(getDbPath(currentRoute));
+      
+      appDataRef.once('value').then((snapshot) => {
+        const val = snapshot.val();
+        if (val && Object.keys(val).length > 0) {
+          appData = val;
+          if (!appData.selectedWeekKey) appData.selectedWeekKey = autoSetup.weekKey;
+          if (!appData.dayStates) appData.dayStates = {};
+          if (!appData.weeks) appData.weeks = { semana1: { segunda:[], terca:[], quarta:[], quinta:[], sexta:[] }, semana2: { segunda:[], terca:[], quarta:[], quinta:[], sexta:[] } };
+        } else {
+          appData = JSON.parse(JSON.stringify(exactListData));
+          saveData();
+        }
+        setupFirebaseListener();
+        renderAll();
+      });
+    }
+
+    function openMaps(clientName, event) {
+      if (event) event.stopPropagation();
+      const address = clientAddresses[clientName];
+      if (address) window.open(`https://maps.apple.com/?q=${encodeURIComponent(address)}`, '_blank');
+      else alert(`Endereço de ${clientName} não encontrado.`);
+    }
+
+    function toggleDayExpand(dayKey) {
+      const dayCol = document.getElementById(`day_col_${dayKey}`);
+      if (dayCol) {
+        dayCol.classList.toggle('day-expanded');
+        dayCol.classList.toggle('day-collapsed');
+        const arrow = dayCol.querySelector('.day-toggle-arrow');
+        const isExp = dayCol.classList.contains('day-expanded');
+        if (arrow) arrow.innerText = isExp ? '▲' : '▼';
+        
+        if (!appData.dayStates) appData.dayStates = {};
+        appData.dayStates[`${appData.selectedWeekKey}_${dayKey}`] = isExp;
+      }
+    }
+
+    function toggleCardExpand(cardId) {
+      const cardEl = document.getElementById(cardId);
+      if (cardEl) {
+        cardEl.classList.toggle('expanded');
+        const arrowEl = cardEl.querySelector('.toggle-arrow');
+        if (arrowEl) arrowEl.innerText = cardEl.classList.contains('expanded') ? '▲' : '▼';
+      }
+    }
+
+    function getCalculatedDate(weekKey, dayName, offset = 0) {
+      let base = new Date(baseSemana1Start);
+      let dayAdd = 0;
+      const dayOffsetMap = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 };
+      if (dayOffsetMap[dayName] !== undefined) dayAdd = dayOffsetMap[dayName];
+      if (weekKey === 'semana2') dayAdd += 7;
+
+      base.setDate(base.getDate() + dayAdd + (offset * 7));
+      let yyyy = base.getFullYear();
+      let mm = String(base.getMonth() + 1).padStart(2, '0');
+      let dd = String(base.getDate()).padStart(2, '0');
+      return { ISO: `${yyyy}-${mm}-${dd}`, formatted: `${dd}/${mm}/${yyyy}` };
+    }
+
+    const exactListData = {
+      selectedWeekKey: autoSetup.weekKey,
+      dayStates: {},
+      teamMembers: [
+        { name: "Lorruama", rate: 12.21, isOwner: false },
+        { name: "Victor Hugo", rate: 12.21, isOwner: false },
+        { name: "Suzana", rate: 0, isOwner: true },
+        { name: "Márcio", rate: 0, isOwner: true }
+      ],
+      visits: [],
+      weeks: {
+        semana1: {
+          segunda: [
+            { id: "s1_seg_1", name: "Bernadette", horario: "08:00", horarioFim: "10:30", hours: 10, value: 200, pay: "transfer", mensal: true, workers: ["Lorruama", "Suzana", "Márcio"], expanded: true },
+            { id: "s1_seg_2", name: "Bushra", horario: "10:45", horarioFim: "11:45", hours: 4, value: 84, pay: "transfer", mensal: true, workers: ["Lorruama"], expanded: true },
+            { id: "s1_seg_3", name: "Jessica", horario: "12:00", horarioFim: "13:30", hours: 3, value: 63, pay: "transfer", mensal: false, workers: [], expanded: true },
+            { id: "s1_seg_4", name: "Katrina", horario: "13:35", horarioFim: "14:50", hours: 5, value: 105, pay: "transfer", mensal: false, workers: [], expanded: true },
+            { id: "s1_seg_5", name: "Rachel Nova", horario: "15:00", horarioFim: "16:00", hours: 3.5, value: 73.5, pay: "cash", mensal: false, workers: [], expanded: true },
+            { id: "s1_seg_6", name: "Rachel Fazendinha", horario: "16:10", horarioFim: "17:10", hours: 3, value: 63, pay: "cash", mensal: false, workers: [], expanded: true },
+            { id: "s1_seg_7", name: "Jeanette", horario: "17:20", horarioFim: "18:20", hours: 2, value: 42, pay: "cash", mensal: false, workers: [], expanded: true }
+          ],
+          terca: [], quarta: [], quinta: [],
+          sexta: [
+            { id: "s1_sex_1", name: "Bernadette", horario: "08:00", horarioFim: "10:30", hours: 10, value: 200, pay: "transfer", mensal: true, workers: ["Lorruama"], expanded: true }
+          ]
+        },
+        semana2: {
+          segunda: [
+            { id: "s2_seg_1", name: "Bernadette", horario: "08:00", horarioFim: "10:30", hours: 10, value: 200, pay: "transfer", mensal: true, workers: ["Lorruama", "Suzana", "Márcio"], expanded: true },
+            { id: "s2_seg_2", name: "Bushra", horario: "10:45", horarioFim: "11:45", hours: 4, value: 84, pay: "transfer", mensal: true, workers: ["Lorruama"], expanded: true },
+            { id: "s2_seg_3", name: "Jessica", horario: "12:00", horarioFim: "13:00", hours: 3, value: 63, pay: "transfer", mensal: false, workers: [], expanded: true },
+            { id: "s2_seg_4", name: "Katrina", horario: "13:10", horarioFim: "14:30", hours: 5, value: 105, pay: "transfer", mensal: false, workers: [], expanded: true },
+            { id: "s2_seg_5", name: "Rachel Nova", horario: "14:40", horarioFim: "15:40", hours: 3.5, value: 73.5, pay: "cash", mensal: false, workers: [], expanded: true },
+            { id: "s2_seg_6", name: "Rachel Fazendinha", horario: "15:50", horarioFim: "16:50", hours: 3, value: 63, pay: "cash", mensal: false, workers: [], expanded: true },
+            { id: "s2_seg_7", name: "Jacqueline", horario: "17:00", horarioFim: "18:30", hours: 6, value: 120, pay: "cash", mensal: false, workers: [], expanded: true }
+          ],
+          terca: [
+            { id: "s2_ter_1", name: "Rhiannon", horario: "08:00", horarioFim: "09:00", hours: 4, value: 84, pay: "cash", mensal: false, workers: [], expanded: true },
+            { id: "s2_ter_2", name: "Sasha", horario: "09:10", horarioFim: "10:10", hours: 3, value: 63, pay: "cash", mensal: false, workers: [], expanded: true },
+            { id: "s2_ter_3", name: "Phoebe", horario: "10:20", horarioFim: "11:20", hours: 3, value: 63, pay: "cash", mensal: false, workers: [], expanded: true }
+          ],
+          quarta: [], quinta: [], sexta: []
+        }
+      }
+    };
+
+    let localSaved = localStorage.getItem('sm_cleaners_app_data') || localStorage.getItem('appData');
+    let appData = localSaved ? JSON.parse(localSaved) : exactListData;
+    if (!appData.selectedWeekKey) appData.selectedWeekKey = autoSetup.weekKey;
+    if (!appData.dayStates) appData.dayStates = {};
+    if (!appData.weeks) appData.weeks = exactListData.weeks;
+
+    function setupFirebaseListener() {
+      appDataRef.off();
+      appDataRef.on('value', (snapshot) => {
+        const val = snapshot.val();
+        if (val && Object.keys(val).length > 0) {
+          appData = val;
+          if (!appData.selectedWeekKey) appData.selectedWeekKey = autoSetup.weekKey;
+          if (!appData.dayStates) appData.dayStates = {};
+          if (!appData.weeks) appData.weeks = exactListData.weeks;
+          localStorage.setItem('sm_cleaners_app_data', JSON.stringify(appData));
+          document.getElementById('sync-status').innerText = '🟢 Conectado em Tempo Real (Firebase)';
+        } else {
+          appData = JSON.parse(JSON.stringify(exactListData));
+          saveData();
+        }
+        renderAll();
+      });
+    }
+
+    setupFirebaseListener();
+
+    function saveData() {
+      localStorage.setItem('sm_cleaners_app_data', JSON.stringify(appData));
+      if (typeof appDataRef !== 'undefined' && appDataRef) {
+        appDataRef.set(appData);
+      }
+    }
+
+    function changeWeekOffset(val) {
+      currentWeekOffset += val;
+      renderAll();
+    }
+
+    function renderAll() {
+      updateCycleLabel();
+      updateWeekSelectorUI();
+      renderAgenda();
+      renderTeamMembersEditor();
+      renderTeamSummary();
+      renderFinancialSummary();
+      renderSavedVisits();
+    }
+
+    function updateCycleLabel() {
+      let segDate = getCalculatedDate(appData.selectedWeekKey, 'segunda', currentWeekOffset);
+      let sexDate = getCalculatedDate(appData.selectedWeekKey, 'sexta', currentWeekOffset);
+      document.getElementById('current-cycle-label').innerText = `${segDate.formatted.slice(0,5)} até ${sexDate.formatted.slice(0,5)}`;
+      document.getElementById('banner-week-title').innerText = `Resumo Total da ${appData.selectedWeekKey === 'semana1' ? 'Semana 1' : appData.selectedWeekKey === 'semana2' ? 'Semana 2' : 'Outros/Mensal'}`;
+    }
+
+    function updateWeekSelectorUI() {
+      document.querySelectorAll('.week-selector button').forEach(btn => btn.classList.remove('active'));
+      if (appData.selectedWeekKey === 'semana1') document.getElementById('sub-sem1').classList.add('active');
+      if (appData.selectedWeekKey === 'semana2') document.getElementById('sub-sem2').classList.add('active');
+      if (appData.selectedWeekKey === 'outros') document.getElementById('sub-outros').classList.add('active');
+    }
+
+    function selectWeek(weekKey) {
+      appData.selectedWeekKey = weekKey;
+      saveData();
+      renderAll();
+    }
+
+    function calculateEndTime(startTimeStr, totalHours, numPeople) {
+      if (!startTimeStr) return "";
+      let parts = startTimeStr.split(":");
+      if (parts.length < 2) return "";
+      let startH = parseInt(parts[0]) || 0;
+      let startM = parseInt(parts[1]) || 0;
+      let people = numPeople > 0 ? numPeople : 1;
+      let actualDurationHours = (parseFloat(totalHours) || 0) / people;
+      let durationMinutes = Math.round(actualDurationHours * 60);
+      let totalStartMinutes = startH * 60 + startM + durationMinutes;
+      let endH = Math.floor(totalStartMinutes / 60) % 24;
+      let endM = totalStartMinutes % 60;
+      let pad = (n) => n.toString().padStart(2, '0');
+      return `${pad(endH)}:${pad(endM)}`;
+    }
+
+    function renderAgenda() {
+      const container = document.getElementById('days-container');
+      container.innerHTML = '';
+
+      if (!appData.weeks) appData.weeks = exactListData.weeks;
+      const currentWeekObj = appData.weeks[appData.selectedWeekKey] || {};
+      const dayKeys = (appData.selectedWeekKey === 'outros') ? ["outros"] : ["segunda", "terca", "quarta", "quinta", "sexta"];
+
+      let sumTotalHoursWeek = 0;
+      let sumTotalValueWeek = 0;
+
+      dayKeys.forEach(day => {
+        const clients = currentWeekObj[day] || [];
+        let totalHours = clients.reduce((acc, c) => acc + (parseFloat(c.hours) || 0), 0);
+        let totalValue = clients.reduce((acc, c) => acc + (parseFloat(c.value) || 0), 0);
+
+        sumTotalHoursWeek += totalHours;
+        sumTotalValueWeek += totalValue;
+
+        let calcDate = getCalculatedDate(appData.selectedWeekKey, day, currentWeekOffset);
+        let titleDisplay = (day === "outros") ? "Clientes Mensais / Outros" : day.charAt(0).toUpperCase() + day.slice(1) + `-feira (${calcDate.formatted.slice(0,5)})`;
+
+        let stateKey = `${appData.selectedWeekKey}_${day}`;
+        let isDayExpanded = appData.dayStates[stateKey] === true;
+
+        let workerHoursDay = {};
+        clients.forEach(c => {
+          let assigned = c.workers || [];
+          if (assigned.length > 0) {
+            let hPerPerson = (parseFloat(c.hours) || 0) / assigned.length;
+            assigned.forEach(w => {
+              workerHoursDay[w] = (workerHoursDay[w] || 0) + hPerPerson;
+            });
+          }
+        });
+
+        let workerSummaryText = Object.keys(workerHoursDay).map(w => `<strong>${w}:</strong> ${formatHoursToHM(workerHoursDay[w])}`).join(' | ');
+
+        let dayHtml = `
+          <div class="day-column ${isDayExpanded ? 'day-expanded' : 'day-collapsed'}" id="day_col_${day}">
+            <div class="day-header" onclick="toggleDayExpand('${day}')">
+              <div class="day-title-container">
+                <span class="day-toggle-arrow">${isDayExpanded ? '▲' : '▼'}</span>
+                <span class="day-title">${titleDisplay}</span>
+              </div>
+              <span class="day-stats">${formatHoursToHM(totalHours)}</span>
+            </div>
+            
+            <div class="day-content-area">
+              ${workerSummaryText ? `<div class="day-workers-summary">👥 <strong>Horas do dia:</strong> ${workerSummaryText}</div>` : ''}
+        `;
+
+        clients.forEach((client, idx) => {
+          let numWorkers = (client.workers || []).length;
+          let computedEnd = calculateEndTime(client.horario, client.hours, numWorkers);
+          if (computedEnd && (!client.horarioFim || client.autoTime !== false)) {
+            client.horarioFim = computedEnd;
+          }
+
+          let timePerPersonText = "";
+          if (numWorkers > 0) {
+            let hoursPerPerson = (parseFloat(client.hours) || 0) / numWorkers;
+            timePerPersonText = `➔ ${formatHoursToHM(hoursPerPerson)} na casa (${numWorkers} ${numWorkers === 1 ? 'pessoa' : 'pessoas'})`;
+          }
+
+          let isFixedMensal = fixedMensalClients.includes(client.name);
+          let cardDomId = `card_${day}_${idx}`;
+          let isExpanded = client.expanded !== false;
+
+          dayHtml += `
+            <div class="card ${isExpanded ? 'expanded' : ''}" id="${cardDomId}">
+              <div class="card-header" onclick="toggleCardExpand('${day}', ${idx})">
+                <div class="client-title-row">
+                  <span class="toggle-arrow">${isExpanded ? '▲' : '▼'}</span>
+                  <a class="client-name" onclick="openMaps('${client.name}', event)" title="Clique para abrir no Maps">
+                    📍 ${client.name}
+                  </a>
+                </div>
+                <div class="actions">
+                  <span class="badge badge-${client.pay || 'cash'}">${client.pay || 'CASH'}</span>
+                  <button class="btn-icon" onclick="event.stopPropagation(); moveClient('${day}', ${idx}, -1)">▲</button>
+                  <button class="btn-icon" onclick="event.stopPropagation(); moveClient('${day}', ${idx}, 1)">▼</button>
+                  <button class="btn-icon" onclick="event.stopPropagation(); deleteClient('${day}', ${idx})" style="color:#ef4444;">✕</button>
+                </div>
+              </div>
+
+              <div class="card-details" style="${isExpanded ? 'display:block;' : 'display:none;'}">
+                <div class="time-row" onclick="event.stopPropagation()">
+                  <span>🕒 Entrada:</span>
+                  <input type="text" class="time-input" value="${client.horario || ''}" placeholder="08:00" onchange="updateClientTime('${day}', ${idx}, 'horario', this.value)">
+                  <span>Saída:</span>
+                  <input type="text" class="time-input" value="${client.horarioFim || ''}" placeholder="10:30" onchange="updateClientTime('${day}', ${idx}, 'horarioFim', this.value)">
+                </div>
+
+                <div class="card-body" onclick="event.stopPropagation()">
+                  <div>
+                    ⏱ <input type="number" class="card-input-inline" value="${client.hours}" onchange="updateClientField('${day}', ${idx}, 'hours', this.value)"> h | 
+                    £ <input type="number" class="card-input-inline" value="${client.value}" onchange="updateClientField('${day}', ${idx}, 'value', this.value)">
+                  </div>
+                  <div>
+                    <span class="badge badge-${client.pay || 'cash'}" onclick="togglePayType('${day}', ${idx})">${client.pay || 'CASH'}</span>
+                    <span class="badge ${isFixedMensal || client.mensal ? 'badge-mensal' : ''}" style="${!isFixedMensal && !client.mensal ? 'background:#334155; color:#94a3b8;' : ''}" onclick="toggleMensal('${day}', ${idx})">MENSAL</span>
+                  </div>
+                </div>
+
+                ${timePerPersonText ? `<div class="time-per-person">${timePerPersonText}</div>` : ''}
+
+                <div class="workers-section" onclick="event.stopPropagation()">
+                  <span style="color:var(--text-muted);">Trabalhou nesta casa:</span>
+                  <div class="workers-list">
+                    ${appData.teamMembers.map(m => {
+                      const isAssigned = (client.workers || []).includes(m.name);
+                      const isOwnerClass = m.isOwner ? 'owner' : '';
+                      return `<span class="worker-chip ${isAssigned ? 'selected ' + isOwnerClass : ''}" onclick="toggleWorker('${day}',${idx}, '${m.name}')">${m.name}</span>`;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        dayHtml += `</div></div>`;
+        container.innerHTML += dayHtml;
+      });
+
+      document.getElementById('banner-total-hours').innerText = formatHoursToHM(sumTotalHoursWeek);
+      document.getElementById('banner-total-value').innerText = `£${sumTotalValueWeek.toFixed(2)}`;
+    }
+
+    function toggleCardExpand(day, idx) {
+      const client = appData.weeks[appData.selectedWeekKey][day][idx];
+      client.expanded = !(client.expanded !== false);
+      saveData();
+      renderAgenda();
+    }
+
+    function updateClientTime(day, idx, field, val) {
+      appData.weeks[appData.selectedWeekKey][day][idx][field] = val;
+      if (field === 'horarioFim') appData.weeks[appData.selectedWeekKey][day][idx].autoTime = false;
+      saveData(); renderAll();
+    }
+
+    function updateClientField(day, idx, field, val) {
+      appData.weeks[appData.selectedWeekKey][day][idx][field] = parseFloat(val) || 0;
+      saveData(); renderAll();
+    }
+
+    function togglePayType(day, idx) {
+      let current = appData.weeks[appData.selectedWeekKey][day][idx].pay || 'cash';
+      appData.weeks[appData.selectedWeekKey][day][idx].pay = (current === 'cash') ? 'transfer' : 'cash';
+      saveData(); renderAll();
+    }
+
+    function toggleMensal(day, idx) {
+      let current = appData.weeks[appData.selectedWeekKey][day][idx].mensal;
+      appData.weeks[appData.selectedWeekKey][day][idx].mensal = !current;
+      saveData(); renderAll();
+    }
+
+    function moveClient(day, index, direction) {
+      const list = appData.weeks[appData.selectedWeekKey][day];
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= list.length) return;
+      const temp = list[index];
+      list[index] = list[targetIndex];
+      list[targetIndex] = temp;
+      saveData(); renderAll();
+    }
+
+    function toggleWorker(day, clientIdx, workerName) {
+      const client = appData.weeks[appData.selectedWeekKey][day][clientIdx];
+      if (!client.workers) client.workers = [];
+      const wIdx = client.workers.indexOf(workerName);
+      if (wIdx > -1) client.workers.splice(wIdx, 1);
+      else client.workers.push(workerName);
+      saveData(); renderAll();
+    }
+
+    function deleteClient(day, idx) {
+      if (confirm("Deseja remover este cliente?")) {
+        appData.weeks[appData.selectedWeekKey][day].splice(idx, 1);
+        saveData(); renderAll();
+      }
+    }
+
+    function openModalNovoCliente() {
+      document.getElementById('modal-cli-nome').value = '';
+      document.getElementById('modal-cli-hours').value = '3';
+      document.getElementById('modal-cli-value').value = '63';
+      modalSelectedDia = 'segunda';
+      
+      const btns = document.querySelectorAll('#modal-dia-toggle button');
+      btns.forEach((b, i) => { if(i===0) b.classList.add('active'); else b.classList.remove('active'); });
+
+      document.getElementById('modal-novo-cliente').style.display = 'flex';
+    }
+
+    function closeModalNovoCliente() {
+      document.getElementById('modal-novo-cliente').style.display = 'none';
+    }
+
+    function setModalDia(val, btn) {
+      modalSelectedDia = val;
+      document.querySelectorAll('#modal-dia-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function salvarNovoClienteModal() {
+      const name = document.getElementById('modal-cli-nome').value.trim();
+      if (!name) { alert("Por favor, digite o nome do cliente."); return; }
+
+      const hours = parseFloat(document.getElementById('modal-cli-hours').value) || 0;
+      const value = parseFloat(document.getElementById('modal-cli-value').value) || 0;
+
+      if (!appData.weeks) appData.weeks = exactListData.weeks;
+      const targetWeek = appData.weeks[appData.selectedWeekKey];
+      if (targetWeek && targetWeek[modalSelectedDia]) {
+        targetWeek[modalSelectedDia].push({
+          id: Math.random().toString(36).substr(2, 7),
+          name: name,
+          horario: "08:00",
+          horarioFim: "",
+          hours: hours,
+          value: value,
+          pay: "cash",
+          workers: [],
+          expanded: true
+        });
+        saveData();
+        renderAll();
+        closeModalNovoCliente();
+      }
+    }
+
+    function renderTeamMembersEditor() {
+      const container = document.getElementById('team-members-editor');
+      container.innerHTML = '';
+
+      appData.teamMembers.forEach((m, idx) => {
+        container.innerHTML += `
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; background:#0f172a; padding:8px; border-radius:8px; border:1px solid var(--border-color);">
+            <input type="text" class="form-input" style="flex:2; padding:6px 8px; font-size:13px;" value="${m.name}" onchange="updateTeamMember(${idx}, 'name', this.value)">
+            <span style="font-size:12px; color:var(--text-muted);">£/h:</span>
+            <input type="number" class="form-input" style="width:70px; padding:6px 8px; font-size:13px;" value="${m.rate}" ${m.isOwner ? 'disabled placeholder="Sócio"' : ''} onchange="updateTeamMember(${idx}, 'rate', this.value)">
+            <button onclick="deleteTeamMember(${idx})" style="background:none; border:none; color:#ef4444; font-weight:bold; cursor:pointer; font-size:14px; padding:0 6px;">✕</button>
+          </div>
+        `;
+      });
+    }
+
+    function updateTeamMember(idx, field, val) {
+      let oldName = appData.teamMembers[idx].name;
+      if (field === 'name') {
+        let newName = val.trim();
+        if (!newName) return;
+        Object.keys(appData.weeks).forEach(w => {
+          Object.keys(appData.weeks[w]).forEach(d => {
+            (appData.weeks[w][d] || []).forEach(c => {
+              if (c.workers) {
+                let wIdx = c.workers.indexOf(oldName);
+                if (wIdx > -1) c.workers[wIdx] = newName;
+              }
+            });
+          });
+        });
+        appData.teamMembers[idx].name = newName;
+      } else if (field === 'rate') {
+        appData.teamMembers[idx].rate = parseFloat(val) || 0;
+      }
+      saveData(); renderAll();
+    }
+
+    function addTeamMember() {
+      const name = prompt("Nome do novo funcionário:");
+      if (!name) return;
+      const rate = prompt("Taxa por hora (£/h):", "12.21");
+      appData.teamMembers.push({
+        name: name.trim(),
+        rate: parseFloat(rate) || 0,
+        isOwner: false
+      });
+      saveData(); renderAll();
+    }
+
+    function deleteTeamMember(idx) {
+      if (confirm(`Remover ${appData.teamMembers[idx].name} da equipe?`)) {
+        appData.teamMembers.splice(idx, 1);
+        saveData(); renderAll();
+      }
+    }
+
+    function renderTeamSummary() {
+      const payBody = document.getElementById('team-pay-cycle-body');
+      const summaryBody = document.getElementById('team-summary-body');
+      payBody.innerHTML = ''; summaryBody.innerHTML = '';
+
+      let prevWeekKey = (appData.selectedWeekKey === 'semana2') ? 'semana1' : 'semana2';
+      let prevOffset = (appData.selectedWeekKey === 'semana1') ? currentWeekOffset - 1 : currentWeekOffset;
+
+      let prevSextaDate = getCalculatedDate(prevWeekKey, 'sexta', prevOffset);
+      let currQuintaDate = getCalculatedDate(appData.selectedWeekKey, 'quinta', currentWeekOffset);
+
+      document.getElementById('pay-cycle-dates-label').innerText = `📅 Período de Corte: Sexta (${prevSextaDate.formatted.slice(0,5)}) até Quinta (${currQuintaDate.formatted.slice(0,5)})`;
+
+      let payCycleHours = {};
+      let payCycleValues = {};
+
+      appData.teamMembers.forEach(m => { payCycleHours[m.name] = 0; payCycleValues[m.name] = 0; });
+
+      function addHoursForDay(wKey, dKey) {
+        let clients = (appData.weeks && appData.weeks[wKey] && appData.weeks[wKey][dKey]) ? appData.weeks[wKey][dKey] : [];
+        clients.forEach(client => {
+          let assigned = client.workers || [];
+          if (assigned.length === 0) return;
+
+          let houseValue = parseFloat(client.value) || 0;
+          let totalHours = parseFloat(client.hours) || 0;
+          let normalWorkers = [];
+          let ownersAssigned = [];
+
+          assigned.forEach(wName => {
+            let mObj = appData.teamMembers.find(t => t.name === wName);
+            if (mObj && mObj.isOwner) ownersAssigned.push(wName);
+            else if (mObj) normalWorkers.push(wName);
+          });
+
+          let hoursPerPerson = totalHours / assigned.length;
+          let totalPaidToNormalWorkers = 0;
+
+          normalWorkers.forEach(wName => {
+            let mObj = appData.teamMembers.find(t => t.name === wName);
+            let payForThisHouse = hoursPerPerson * (mObj ? mObj.rate : 0);
+            payCycleHours[wName] = (payCycleHours[wName] || 0) + hoursPerPerson;
+            payCycleValues[wName] = (payCycleValues[wName] || 0) + payForThisHouse;
+            totalPaidToNormalWorkers += payForThisHouse;
+          });
+
+          let surplus = houseValue - totalPaidToNormalWorkers;
+
+          if (ownersAssigned.length > 0) {
+            let surplusPerOwner = surplus / ownersAssigned.length;
+            ownersAssigned.forEach(oName => {
+              payCycleHours[oName] = (payCycleHours[oName] || 0) + hoursPerPerson;
+              payCycleValues[oName] = (payCycleValues[oName] || 0) + surplusPerOwner;
+            });
+          } else {
+            let surplusPerOwner = surplus / 2;
+            if (payCycleValues["Suzana"] !== undefined) payCycleValues["Suzana"] += surplusPerOwner;
+            if (payCycleValues["Márcio"] !== undefined) payCycleValues["Márcio"] += surplusPerOwner;
+          }
+        });
+      }
+
+      addHoursForDay(prevWeekKey, 'sexta');
+      ['segunda', 'terca', 'quarta', 'quinta'].forEach(d => addHoursForDay(appData.selectedWeekKey, d));
+
+      appData.teamMembers.forEach(member => {
+        let h = payCycleHours[member.name] || 0;
+        let v = payCycleValues[member.name] || 0;
+        payBody.innerHTML += `
+          <tr>
+            <td><strong>${member.name}</strong> ${member.isOwner ? '👑' : ''}</td>
+            <td>${member.isOwner ? 'Empresa' : '£' + member.rate.toFixed(2)}</td>
+            <td><strong>${formatHoursToHM(h)}</strong></td>
+            <td><strong style="color:var(--primary); font-size:15px;">£${v.toFixed(2)}</strong></td>
+          </tr>
+        `;
+      });
+
+      let currentWeekDays = (appData.weeks && appData.weeks[appData.selectedWeekKey]) ? appData.weeks[appData.selectedWeekKey] : {};
+      let memberHoursMap = {};
+      let memberPayMap = {};
+
+      appData.teamMembers.forEach(m => { memberHoursMap[m.name] = 0; memberPayMap[m.name] = 0; });
+
+      Object.keys(currentWeekDays).forEach(day => {
+        (currentWeekDays[day] || []).forEach(client => {
+          let assigned = client.workers || [];
+          if (assigned.length === 0) return;
+
+          let houseValue = parseFloat(client.value) || 0;
+          let totalHours = parseFloat(client.hours) || 0;
+          let normalWorkers = [];
+          let ownersAssigned = [];
+
+          assigned.forEach(wName => {
+            let mObj = appData.teamMembers.find(t => t.name === wName);
+            if (mObj && mObj.isOwner) ownersAssigned.push(wName);
+            else if (
