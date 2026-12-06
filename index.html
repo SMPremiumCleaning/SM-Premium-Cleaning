@@ -15,49 +15,24 @@
       --text-muted: #94a3b8;
       --primary: #38bdf8;
       --accent: #f59e0b;
-      --tag-transfer: #0284c7;
-      --tag-cash: #b45309;
-      --tag-mensal: #9333ea;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background-color: var(--bg-color); color: var(--text-main); padding: 16px; padding-bottom: 50px; }
     header { text-align: center; margin-bottom: 16px; }
     h1 { font-size: 22px; font-weight: 700; color: var(--primary); }
-    nav.tabs { display: flex; justify-content: space-around; background: #1e293b; padding: 6px; border-radius: 10px; margin-bottom: 16px; border: 1px solid var(--border-color); overflow-x: auto; }
-    nav.tabs button { flex: 1; padding: 10px; border: none; background: transparent; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--text-muted); border-radius: 8px; white-space: nowrap; }
+    nav.tabs { display: flex; justify-content: space-around; background: #1e293b; padding: 6px; border-radius: 10px; margin-bottom: 16px; border: 1px solid var(--border-color); }
+    nav.tabs button { flex: 1; padding: 10px; border: none; background: transparent; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--text-muted); border-radius: 8px; }
     nav.tabs button.active { color: #fff; background: var(--primary); }
     .controls-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-    .week-navigator { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 6px; }
-    .week-selector { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 10px; border-radius: 10px; border: 1px solid var(--border-color); }
-    .btn-sub-tab { flex: 1; padding: 8px; border: 1px solid var(--border-color); background: #334155; color: #fff; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; }
-    .btn-sub-tab.active { background: var(--primary); color: #0f172a; }
+    .week-navigator { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-color); }
     .btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: #334155; cursor: pointer; font-size: 13px; color: #fff; font-weight: 600; }
     .btn-primary { background: var(--primary); color: #0f172a; border: none; width: 100%; padding: 12px; font-size: 15px; font-weight: 700; border-radius: 8px; }
-    .week-total-banner { background: linear-gradient(135deg, #1e3a5f, #0f172a); border: 1px solid var(--primary); border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: center; }
-    .week-total-banner h3 { font-size: 14px; color: var(--primary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .week-total-banner .totals-row { display: flex; justify-content: space-around; font-size: 14px; margin-top: 8px; font-weight: bold; color: #fff; }
     .days-grid { display: flex; flex-direction: column; gap: 12px; }
-    .day-column { background: #1e293b; border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; transition: all 0.2s ease; }
-    .day-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
-    .day-column.day-expanded .day-header { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
-    .day-title-container { display: flex; align-items: center; gap: 8px; }
-    .day-title { font-weight: 700; font-size: 16px; color: var(--primary); }
-    .day-toggle-arrow { font-size: 12px; color: var(--primary); font-weight: bold; }
-    .day-stats { font-size: 13px; color: var(--text-muted); font-weight: 600; }
-    .day-content-area { display: none; }
+    .day-column { background: #1e293b; border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; }
+    .day-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 16px; color: var(--primary); }
+    .day-content-area { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-color); }
     .day-column.day-expanded .day-content-area { display: block; }
     .card { background: #0f172a; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .client-title-row { display: flex; align-items: center; gap: 8px; }
-    .client-name { font-weight: 700; font-size: 15px; color: #fff; }
-    .card-details { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color); }
-    .card.expanded .card-details { display: block; }
-    .card.expanded { border-color: var(--primary); }
-    .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: white; text-transform: uppercase; }
-    .badge-transfer { background-color: var(--tag-transfer); }
-    .badge-cash { background-color: var(--tag-cash); }
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px; }
-    .modal-content { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; width: 100%; max-width: 400px; }
   </style>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -77,21 +52,107 @@
   <div id="tab-agenda">
     <div class="controls-bar">
       <div class="week-navigator">
-        <button class="btn" onclick="changeWeekOffset(-1)">◄ Sem. Anterior</button>
-        <span id="current-cycle-label" style="font-weight: bold; font-size: 13px; color: var(--primary);">Ciclo Atual</span>
-        <button class="btn" onclick="changeWeekOffset(1)">Próx. Semana ►</button>
+        <button class="btn" onclick="changeWeek(-1)">◄ Anterior</button>
+        <span id="current-cycle-label" style="font-weight: bold; font-size: 13px; color: var(--primary);">Semana 1</span>
+        <button class="btn" onclick="changeWeek(1)">Próxima ►</button>
       </div>
+      <button class="btn btn-primary" onclick="addClientPrompt()">+ Novo Agendamento</button>
     </div>
     <div class="days-grid" id="days-container"></div>
   </div>
   <script>
-    // Configuração Firebase e Funções Básicas
     const firebaseConfig = { apiKey: "AIzaSyCgqJMnBcwCI4eEEOS3wxa3uFrmcXMN9dA", authDomain: "cleaningapp-f7e58.firebaseapp.com", projectId: "cleaningapp-f7e58", storageBucket: "cleaningapp-f7e58.appspot.com", messagingSenderId: "499257274532", appId: "1:499257274532:web:4dea74fe36d6258d793631" };
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
     const appDataRef = db.ref('sm_cleaners_app_data');
-    
-    document.getElementById('sync-status').innerText = '🟢 Pronto';
+
+    let appData = {
+      weeks: {
+        semana1: {
+          segunda: [
+            { name: "Bernadette", hours: 10, value: 200, horario: "08:00" },
+            { name: "Bushra", hours: 4, value: 84, horario: "10:45" },
+            { name: "Jessica", hours: 3, value: 63, horario: "12:00" },
+            { name: "Katrina", hours: 5, value: 105, horario: "13:35" },
+            { name: "Rachel Nova", hours: 3.5, value: 73.5, horario: "15:00" }
+          ],
+          terca: [], quarta: [], quinta: [], sexta: []
+        },
+        semana2: { segunda: [], terca: [], quarta: [], quinta: [], sexta: [] }
+      }
+    };
+
+    let currentWeekKey = 'semana1';
+
+    appDataRef.on('value', (snapshot) => {
+      const val = snapshot.val();
+      if (val && val.weeks) {
+        appData = val;
+        document.getElementById('sync-status').innerText = '🟢 Conectado';
+      } else {
+        appDataRef.set(appData);
+      }
+      renderAgenda();
+    });
+
+    function toggleDay(day) {
+      const col = document.getElementById(`day_${day}`);
+      col.classList.toggle('day-expanded');
+    }
+
+    function renderAgenda() {
+      const container = document.getElementById('days-container');
+      container.innerHTML = '';
+      const days = ['segunda', 'terca', 'quarta', 'quinta', 'sexta'];
+      const weekObj = appData.weeks[currentWeekKey] || {};
+
+      days.forEach(day => {
+        const clients = weekObj[day] || [];
+        let html = `
+          <div class="day-column day-expanded" id="day_${day}">
+            <div class="day-header" onclick="toggleDay('${day}')">
+              <span>${day.toUpperCase()} (${clients.length} clientes)</span>
+              <span>▼</span>
+            </div>
+            <div class="day-content-area">
+        `;
+        clients.forEach((c, idx) => {
+          html += `
+            <div class="card">
+              <strong>${c.name}</strong> - ${c.horario || '08:00'} (${c.hours}h / £${c.value})
+              <button onclick="removeClient('${day}', ${idx})" style="float:right; background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
+            </div>
+          `;
+        });
+        html += `</div></div>`;
+        container.innerHTML += html;
+      });
+    }
+
+    function changeWeek(val) {
+      currentWeekKey = currentWeekKey === 'semana1' ? 'semana2' : 'semana1';
+      document.getElementById('current-cycle-label').innerText = currentWeekKey === 'semana1' ? 'Semana 1' : 'Semana 2';
+      renderAgenda();
+    }
+
+    function addClientPrompt() {
+      const name = prompt("Nome do cliente:");
+      if (!name) return;
+      if (!appData.weeks[currentWeekKey].segunda) appData.weeks[currentWeekKey].segunda = [];
+      appData.weeks[currentWeekKey].segunda.push({ name, hours: 3, value: 63, horario: "08:00" });
+      appDataRef.set(appData);
+    }
+
+    function removeClient(day, idx) {
+      if (confirm("Remover cliente?")) {
+        appData.weeks[currentWeekKey][day].splice(idx, 1);
+        appDataRef.set(appData);
+      }
+    }
+
+    function switchTab(tab) {
+      if (tab !== 'agenda') alert("Mude para a aba Agenda para ver os agendamentos.");
+    }
   </script>
 </body>
 </html>
