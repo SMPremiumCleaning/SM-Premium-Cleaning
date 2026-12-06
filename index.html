@@ -240,4 +240,421 @@
             <th>Total a Pagar (£)</th>
           </tr>
         </thead>
-        <tbody id="team-pay-cycle-
+        <tbody id="team-pay-cycle-body"></tbody>
+      </table>
+    </div>
+
+    <div class="section-box">
+      <h3 style="color: var(--text-main); margin-bottom: 12px; font-size: 15px;">📊 Produção da Semana Selecionada (Segunda a Sexta)</h3>
+      <table class="team-table">
+        <thead>
+          <tr>
+            <th>Funcionário</th>
+            <th>Taxa (£/h) / Função</th>
+            <th>Horas Produzidas</th>
+            <th>Valor Gerado (£)</th>
+          </tr>
+        </thead>
+        <tbody id="team-summary-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tab-visitas" style="display:none;">
+    <div class="section-box" style="position: relative;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 id="form-visit-title" style="color: var(--primary); font-size: 18px;">Nova Visita</h3>
+        <button onclick="clearVisitForm()" style="background:none; border:none; color:#ef4444; font-size:12px; cursor:pointer; font-weight:600;">limpar / cancelar</button>
+      </div>
+
+      <input type="hidden" id="editing-visit-id" value="">
+
+      <div class="form-row">
+        <div class="form-col">
+          <label class="form-label">NOME</label>
+          <input type="text" id="v-nome" class="form-input" placeholder="Nome do cliente">
+        </div>
+        <div class="form-col">
+          <label class="form-label">ENDEREÇO</label>
+          <input type="text" id="v-endereco" class="form-input" placeholder="Endereço">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">DIA DA SEMANA</label>
+        <div class="toggle-group" id="dia-semana-toggle">
+          <button class="toggle-btn active" onclick="setDiaSemana('segunda', this)">Segunda</button>
+          <button class="toggle-btn" onclick="setDiaSemana('terca', this)">Terça</button>
+          <button class="toggle-btn" onclick="setDiaSemana('quarta', this)">Quarta</button>
+          <button class="toggle-btn" onclick="setDiaSemana('quinta', this)">Quinta</button>
+          <button class="toggle-btn" onclick="setDiaSemana('sexta', this)">Sexta</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">FREQUÊNCIA</label>
+        <div class="toggle-group" id="frequencia-toggle">
+          <button class="toggle-btn active" onclick="setFrequencia('Semanal', this)">Semanal</button>
+          <button class="toggle-btn" onclick="setFrequencia('Quinzenal', this)">Quinzenal</button>
+          <button class="toggle-btn" onclick="setFrequencia('Mensal', this)">Mensal</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label class="form-label">TEM ESCRITÓRIO?</label>
+          <div class="toggle-group">
+            <button id="btn-escritorio-sim" class="toggle-btn" onclick="setEscritorio(true)">Sim</button>
+            <button id="btn-escritorio-nao" class="toggle-btn active" onclick="setEscritorio(false)">Não</button>
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-label">TRABALHA DE CASA?</label>
+          <div class="toggle-group">
+            <button id="btn-home-sim" class="toggle-btn" onclick="setHome(true)">Sim</button>
+            <button id="btn-home-nao" class="toggle-btn active" onclick="setHome(false)">Não</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label class="form-label">TEM PET?</label>
+          <div class="toggle-group">
+            <button id="btn-pet-sim" class="toggle-btn" onclick="setPet(true)">Sim</button>
+            <button id="btn-pet-nao" class="toggle-btn active" onclick="setPet(false)">Não</button>
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-label">TEM CRIANÇAS?</label>
+          <div class="toggle-group">
+            <button id="btn-criancas-sim" class="toggle-btn" onclick="setCriancas(true)">Sim</button>
+            <button id="btn-criancas-nao" class="toggle-btn active" onclick="setCriancas(false)">Não</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label class="form-label">QUARTOS</label>
+          <div class="counter-box">
+            <button class="counter-btn" onclick="updateCounter('quartos', -1)">-</button>
+            <span id="cnt-quartos" style="font-weight: bold;">0</span>
+            <button class="counter-btn" onclick="updateCounter('quartos', 1)">+</button>
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-label">LAVABO</label>
+          <div class="counter-box">
+            <button class="counter-btn" onclick="updateCounter('lavabo', -1)">-</button>
+            <span id="cnt-lavabo" style="font-weight: bold;">0</span>
+            <button class="counter-btn" onclick="updateCounter('lavabo', 1)">+</button>
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-label">SALAS</label>
+          <div class="counter-box">
+            <button class="counter-btn" onclick="updateCounter('salas', -1)">-</button>
+            <span id="cnt-salas" style="font-weight: bold;">0</span>
+            <button class="counter-btn" onclick="updateCounter('salas', 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">BANHEIROS (MÁX. 5)</label>
+        <div id="bathrooms-container"></div>
+        <button class="btn-add-sub" onclick="addBathroom()">+ adicionar banheiro</button>
+      </div>
+
+      <div class="form-group" style="margin-top: 14px;">
+        <label class="form-label">PISO</label>
+        <div class="toggle-group" id="piso-toggle">
+          <button class="toggle-btn active" onclick="setPiso('Piso', this)">Piso</button>
+          <button class="toggle-btn" onclick="setPiso('Carpet', this)">Carpet</button>
+          <button class="toggle-btn" onclick="setPiso('Madeira', this)">Madeira</button>
+          <button class="toggle-btn" onclick="setPiso('Misto', this)">Misto</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label class="form-label">TEMPO ESTIMADO (1ª LIMPEZA)</label>
+          <input type="text" id="v-tempo-1" class="form-input" placeholder="ex: 5h">
+        </div>
+        <div class="form-col">
+          <label class="form-label">TEMPO COMBINADO (RECORRENTE)</label>
+          <input type="number" id="v-tempo-comb" class="form-input" placeholder="ex: 3" oninput="calculateVisitTotal()">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">VALOR POR HORA × TOTAL (LIGADOS)</label>
+        <div class="calc-row">
+          <input type="number" id="v-rate" class="form-input" style="width: 80px;" placeholder="£/HORA" oninput="calculateVisitTotal()">
+          <span style="color:var(--text-muted);">× <span id="lbl-horas-comb">0</span> =</span>
+          <strong style="font-size: 18px; color: var(--primary);" id="lbl-total-visita">£0.00</strong>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">PRIORIDADES</label>
+        <textarea id="v-prioridades" class="form-textarea" rows="2" placeholder="O que o cliente pediu pra priorizar..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">OBSERVAÇÕES</label>
+        <textarea id="v-observacoes" class="form-textarea" rows="2" placeholder="Anotações gerais, acesso, chaves, etc..."></textarea>
+      </div>
+
+      <button id="btn-save-visit" class="btn btn-primary" onclick="saveVisit()" style="margin-top: 15px;">Salvar Visita</button>
+    </div>
+
+    <div class="section-box">
+      <h3 style="color: var(--primary); margin-bottom: 12px;">Visitas Guardadas</h3>
+      <div id="saved-visits-list"></div>
+    </div>
+  </div>
+
+  <div id="tab-financeiro" style="display:none;">
+    <div class="mensal-box">
+      <h3 style="color: #c084fc; margin-bottom: 8px;">🗓 Clientes Mensais (Bernadette & Bushra)</h3>
+      <p style="font-size: 12px; color: #e9d5ff; margin-bottom: 10px;">Contagem do dia 01 ao último dia do mês selecionado:</p>
+      <div id="financial-summary-mensal"></div>
+    </div>
+
+    <div class="section-box">
+      <h3 style="color: var(--primary); margin-bottom: 12px;">Resumo Financeiro Semanal</h3>
+      <div id="financial-summary-days"></div>
+      <div id="financial-summary-total" style="font-size: 15px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border-color);"></div>
+    </div>
+
+    <div class="section-box">
+      <h3 style="color: var(--accent); margin-bottom: 12px;">📊 Contabilidade Acumulada (Mês a Mês)</h3>
+      <div id="financial-monthly-history"></div>
+    </div>
+  </div>
+
+  <div id="tab-backup" style="display:none;">
+    <div class="section-box">
+      <h3 style="color: var(--primary); margin-bottom: 12px;">Gerenciamento de Dados</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Guarde ou restaure a sua agenda inteira em ficheiro JSON para evitar perdas de memória no Safari.</p>
+      <div style="display: flex; gap: 10px; flex-direction: column;">
+        <button onclick="exportarBackupJSON()" class="btn btn-primary">Salvar Backup (JSON)</button>
+        <label class="btn" style="cursor: pointer; text-align: center; padding: 12px; background: #334155; color: white; border-radius: 8px; font-size: 15px; font-weight: 700;">
+          Carregar Ficheiro JSON
+          <input type="file" id="importFile" accept=".json" onchange="importarBackupJSON(event)" style="display: none;">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCgqJMnBcwCI4eEEOS3wxa3uFrmcXMN9dA",
+      authDomain: "cleaningapp-f7e58.firebaseapp.com",
+      projectId: "cleaningapp-f7e58",
+      storageBucket: "cleaningapp-f7e58.appspot.com",
+      messagingSenderId: "499257274532",
+      appId: "1:499257274532:web:4dea74fe36d6258d793631"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Mantendo a rota original como padrão para resgatar os dados salvos no Firebase
+    let currentRoute = localStorage.getItem('sm_cleaners_current_route') || 'rota1';
+    let getDbPath = (route) => route === 'rota2' ? 'sm_cleaners_app_data_rota2' : 'sm_cleaners_app_data';
+    let appDataRef = db.ref(getDbPath(currentRoute));
+
+    const baseSemana1Start = new Date(2026, 9, 26); 
+    
+    function calculateAutomaticWeekOffsetAndType() {
+      let now = new Date();
+      now.setHours(0,0,0,0);
+      let diffTime = now.getTime() - baseSemana1Start.getTime();
+      let diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      let diffWeeks = Math.floor(diffDays / 7);
+      
+      let offset = Math.floor(diffWeeks / 2) * 2;
+      let remainder = diffWeeks % 2;
+      
+      let weekKey = "semana1";
+      if (remainder !== 0) {
+        weekKey = "semana2";
+        offset = offset + (remainder > 0 ? 1 : -1);
+      }
+      
+      return { offset: diffWeeks, weekKey: (diffWeeks % 2 === 0 ? "semana1" : "semana2") };
+    }
+
+    let autoSetup = calculateAutomaticWeekOffsetAndType();
+    let currentWeekOffset = autoSetup.offset;
+
+    const fixedMensalClients = ["Bernadette", "Bushra"];
+    let visitForm = { 
+      diaSemana: 'segunda',
+      frequencia: 'Semanal', 
+      escritorio: false, 
+      home: false, 
+      pet: false, 
+      criancas: false, 
+      quartos: 0, 
+      lavabo: 0, 
+      salas: 0, 
+      bathrooms: [{ type: 'Shower' }], 
+      piso: 'Piso' 
+    };
+
+    let modalSelectedDia = 'segunda';
+
+    const clientAddresses = {
+      "Bernadette": "York Place, BA15PU",
+      "Bushra": "29 Meadow Park, Batheaston",
+      "Jessica": "2 Rowlands Close, Bathford",
+      "Katrina": "110 High Street, Bathford",
+      "Rachel Nova": "19 Loves lane, Trowbridge",
+      "Rachel Fazendinha": "The walled gardens, Bradford on Avon",
+      "Jeanette": "25 Greenland Mills, Bradford on Avon",
+      "Rhiannon": "4 The Copse, Batheaston",
+      "Sasha": "High Street, Bathampton",
+      "Phoebe": "4 Kennet Park, Bathampton",
+      "Georgie": "Mount Pleasant, High Street, Bathampton",
+      "Rod": "63 Holcombe Close, Bathampton",
+      "Lindsay": "57 Holcombe Close",
+      "Caroline": "3 Sladesbrook Close, Bradford on Avon",
+      "Tom": "19 St Laurence Road, Bradford on Avon",
+      "Ella": "142 Bath Road, Bradford on Avon",
+      "Jo": "6 Dunsford Place, Bathwick",
+      "Katie Claverton": "9A The Glebe House, Claverton Down",
+      "Angie": "20 Royal Crescent",
+      "Jaime": "Colworth, The Avenue",
+      "Katherine": "15 Crowe hill",
+      "Anne Marie": "36 Hampton View, Bath",
+      "Emma": "Woodcote, Bathampton Lane, Bathampton",
+      "Gemma": "5 Wallace Road",
+      "Ian": "Orchard-Lea, Compton Dando",
+      "Anne": "Sarat, Compton Dando",
+      "Lynne": "Whispers, Hunstrete Lane",
+      "Arabee": "18 St James Square, Bath",
+      "Laura": "4 Dunsford Place",
+      "Julia": "29 Midford Lane",
+      "Pippa": "The Coach House, BA14AS",
+      "Chris": "32 Rockliffe Road",
+      "Tim": "7 Porlock Road",
+      "Rob": "4 Fox Hill, Bath",
+      "James": "3 Rockliffe Road",
+      "Jacqueline": "19 Coppice Hill, Bradford on Avon",
+      "Carol": "14 Woolley Terrace, Bradford on Avon",
+      "Brent": "61 Holcombe Close, Bathampton",
+      "Vanya": "9 Kennet Park, Bathampton",
+      "Sarah": "44 Salisbury Road",
+      "Rachel Porquinho": "131 Penn Hill Road, Bath",
+      "Lucia": "25 Winchester Road, Bath",
+      "Sean": "53 Wellsway, Bath",
+      "Jane": "3 Dunsford Place, Bathwick",
+      "Susie": "50 Midsummer Buildings, Bath",
+      "Morwenna": "12 Avoncliff Square, Avoncliff",
+      "Valerie": "8 Eden Park Close, Batheaston"
+    };
+
+    function formatHoursToHM(decimalHours) {
+      if (isNaN(decimalHours) || decimalHours <= 0) return "0h 00m";
+      let totalMinutes = Math.round(decimalHours * 60);
+      let h = Math.floor(totalMinutes / 60);
+      let m = totalMinutes % 60;
+      let padM = m < 10 ? '0' + m : m;
+      return `${h}h ${padM}m`;
+    }
+
+    function switchRoute(routeKey) {
+      currentRoute = routeKey;
+      localStorage.setItem('sm_cleaners_current_route', routeKey);
+      
+      document.getElementById('btn-rota-1').className = (routeKey === 'rota1') ? 'btn-route active' : 'btn-route';
+      document.getElementById('btn-rota-2').className = (routeKey === 'rota2') ? 'btn-route active' : 'btn-route';
+
+      appDataRef = db.ref(getDbPath(currentRoute));
+      
+      appDataRef.once('value').then((snapshot) => {
+        const val = snapshot.val();
+        if (val && Object.keys(val).length > 0) {
+          appData = val;
+          if (!appData.selectedWeekKey) appData.selectedWeekKey = autoSetup.weekKey;
+          if (!appData.dayStates) appData.dayStates = {};
+        } else {
+          appData = JSON.parse(JSON.stringify(exactListData));
+          saveData();
+        }
+        setupFirebaseListener();
+        renderAll();
+      });
+    }
+
+    function openMaps(clientName, event) {
+      if (event) event.stopPropagation();
+      const address = clientAddresses[clientName];
+      if (address) window.open(`https://maps.apple.com/?q=${encodeURIComponent(address)}`, '_blank');
+      else alert(`Endereço de ${clientName} não encontrado.`);
+    }
+
+    function toggleDayExpand(dayKey) {
+      const dayCol = document.getElementById(`day_col_${dayKey}`);
+      if (dayCol) {
+        dayCol.classList.toggle('day-expanded');
+        dayCol.classList.toggle('day-collapsed');
+        const arrow = dayCol.querySelector('.day-toggle-arrow');
+        const isExp = dayCol.classList.contains('day-expanded');
+        if (arrow) arrow.innerText = isExp ? '▲' : '▼';
+        
+        if (!appData.dayStates) appData.dayStates = {};
+        appData.dayStates[`${appData.selectedWeekKey}_${dayKey}`] = isExp;
+      }
+    }
+
+    function toggleCardExpand(cardId) {
+      const cardEl = document.getElementById(cardId);
+      if (cardEl) {
+        cardEl.classList.toggle('expanded');
+        const arrowEl = cardEl.querySelector('.toggle-arrow');
+        if (arrowEl) arrowEl.innerText = cardEl.classList.contains('expanded') ? '▲' : '▼';
+      }
+    }
+
+    function getCalculatedDate(weekKey, dayName, offset = 0) {
+      let base = new Date(baseSemana1Start);
+      let dayAdd = 0;
+      const dayOffsetMap = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 };
+      if (dayOffsetMap[dayName] !== undefined) dayAdd = dayOffsetMap[dayName];
+      if (weekKey === 'semana2') dayAdd += 7;
+
+      base.setDate(base.getDate() + dayAdd + (offset * 7));
+      let yyyy = base.getFullYear();
+      let mm = String(base.getMonth() + 1).padStart(2, '0');
+      let dd = String(base.getDate()).padStart(2, '0');
+      return { ISO: `${yyyy}-${mm}-${dd}`, formatted: `${dd}/${mm}/${yyyy}` };
+    }
+
+    const exactListData = {
+      selectedWeekKey: autoSetup.weekKey,
+      dayStates: {},
+      teamMembers: [
+        { name: "Lorruama", rate: 12.21, isOwner: false },
+        { name: "Victor Hugo", rate: 12.21, isOwner: false },
+        { name: "Suzana", rate: 0, isOwner: true },
+        { name: "Márcio", rate: 0, isOwner: true }
+      ],
+      visits: [],
+      weeks: {
+        semana1: {
+          segunda: [
+            { id: "s1_seg_1", name: "Bernadette", horario: "08:00", horarioFim: "10:30", hours: 10, value: 200, pay: "transfer", mensal: true, workers: ["Lorruama", "Suzana", "Márcio"] },
+            { id: "s1_seg_2", name: "Bushra", horario: "10:45", horarioFim: "11:45", hours: 4, value: 84, pay: "transfer", mensal: true, workers: ["Lorruama"] },
+            { id: "s1_seg_3", name: "Jessica", horario: "12:00", horarioFim: "13:30", hours: 3, value: 63, pay: "transfer", mensal: false, workers: [] },
+            { id: "s1_seg_4", name: "Katrina", horario: "13:35", horarioFim: "14:50", hours: 5, value: 105, pay: "transfer", mensal: false, workers: [] },
+            { id: "s1_seg_5", name: "Rachel Nova", horario: "15:00", horarioFim: "16:00", hours: 3.5, value: 73.5, pay: "cash", mensal: false, workers: [] },
+            { id: "s1_seg_6", name: "Rachel Fazendinha", horario: "16:10", horarioFim: "17:10", hours: 3, value: 63, pay: "cash", mensal: false, workers: [] },
+            { id: "s1_seg_7", name: "Jeanette", horario: "17:20", horarioFim: "18:20", hours: 2, value: 42, pay: "cash", mensal: false, workers: [] }
+          ],
+          terca: [], quarta: [], quinta: [],
+          sexta: [
