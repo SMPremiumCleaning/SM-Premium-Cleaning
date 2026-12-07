@@ -116,21 +116,6 @@
     .toggle-group { display: flex; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
     .toggle-btn { flex: 1; padding: 8px; background: #0f172a; color: var(--text-muted); border: none; cursor: pointer; font-weight: 600; font-size: 13px; text-align: center; }
     .toggle-btn.active { background: #1e3a5f; color: #38bdf8; font-weight: 700; }
-
-    .counter-box { display: flex; align-items: center; justify-content: space-between; background: #0f172a; border: 1px solid var(--border-color); border-radius: 6px; padding: 4px 8px; }
-    .counter-btn { width: 28px; height: 28px; background: #1e293b; border: 1px solid var(--border-color); color: #fff; font-size: 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
-
-    .bathroom-row { display: flex; align-items: center; justify-content: space-between; background: #0f172a; border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 6px; margin-bottom: 8px; }
-    .btn-add-sub { width: 100%; padding: 8px; background: transparent; border: 1px dashed var(--border-color); color: var(--primary); border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
-    .calc-row { display: flex; align-items: center; gap: 10px; background: #0f172a; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); margin-top: 10px; }
-
-    .fin-day-card { background: #0f172a; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
-    .fin-day-title { font-weight: bold; color: var(--primary); font-size: 14px; margin-bottom: 4px; }
-    .fin-day-details { font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; }
-    .mensal-box { background: #2d1a47; border: 1px solid var(--tag-mensal); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
-    
-    .history-card { background: #0f172a; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; margin-top: 10px; }
-    .history-month-title { color: var(--accent); font-size: 15px; font-weight: 700; margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; }
   </style>
 
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -140,7 +125,7 @@
 
   <header>
     <h1>SM Premium Cleaners</h1>
-    <div id="sync-status" style="font-size: 11px; color: #34d399; margin-top: 4px;">🟢 Pronta (Sincronização Ativa)</div>
+    <div id="sync-status" style="font-size: 11px; color: #34d399; margin-top: 4px;">🟢 Carregado com Sucesso</div>
   </header>
 
   <div class="route-selector-bar">
@@ -221,42 +206,10 @@
   <div id="tab-equipe" style="display:none;">
     <div class="section-box">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <h3 style="color: var(--primary); font-size: 16px;">👥 Gerenciar Funcionários da Rota</h3>
+        <h3 style="color: var(--primary); font-size: 16px;">👥 Gerenciar Funcionários</h3>
         <button class="btn" onclick="addTeamMember()" style="font-size: 12px;">+ Adicionar Membro</button>
       </div>
       <div id="team-members-editor"></div>
-    </div>
-
-    <div class="pay-cycle-box">
-      <h3 style="color: var(--primary); margin-bottom: 6px; font-size: 16px;">💳 Fechamento da Folha (Pagamento de Sexta)</h3>
-      <p id="pay-cycle-dates-label" style="font-size: 12px; color: #e2e8f0; margin-bottom: 12px;">Corte: Sexta anterior até Quinta-feira atual</p>
-      
-      <table class="team-table" style="background: #0f172a; border-radius: 8px;">
-        <thead>
-          <tr>
-            <th>Funcionário</th>
-            <th>Taxa (£/h)</th>
-            <th>Horas a Pagar</th>
-            <th>Total a Pagar (£)</th>
-          </tr>
-        </thead>
-        <tbody id="team-pay-cycle-body"></tbody>
-      </table>
-    </div>
-
-    <div class="section-box">
-      <h3 style="color: var(--text-main); margin-bottom: 12px; font-size: 15px;">📊 Produção da Semana Selecionada</h3>
-      <table class="team-table">
-        <thead>
-          <tr>
-            <th>Funcionário</th>
-            <th>Taxa (£/h) / Função</th>
-            <th>Horas Produzidas</th>
-            <th>Valor Gerado (£)</th>
-          </tr>
-        </thead>
-        <tbody id="team-summary-body"></tbody>
-      </table>
     </div>
   </div>
 
@@ -268,20 +221,9 @@
   </div>
 
   <div id="tab-financeiro" style="display:none;">
-    <div class="mensal-box">
-      <h3 style="color: #c084fc; margin-bottom: 8px;">🗓 Clientes Mensais (Bernadette & Bushra)</h3>
-      <div id="financial-summary-mensal"></div>
-    </div>
-
     <div class="section-box">
-      <h3 style="color: var(--primary); margin-bottom: 12px;">Resumo Financeiro Semanal</h3>
-      <div id="financial-summary-days"></div>
-      <div id="financial-summary-total" style="font-size: 15px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border-color);"></div>
-    </div>
-
-    <div class="section-box">
-      <h3 style="color: var(--accent); margin-bottom: 12px;">📊 Contabilidade Acumulada (Mês a Mês)</h3>
-      <div id="financial-monthly-history"></div>
+      <h3 style="color: var(--primary); margin-bottom: 12px;">Resumo Financeiro</h3>
+      <div id="financial-summary-total"></div>
     </div>
   </div>
 
@@ -311,9 +253,8 @@
 
     const baseSemana1Start = new Date(2026, 9, 26); 
     let currentWeekOffset = 0;
-    const fixedMensalClients = ["Bernadette", "Bushra"];
 
-    const exactListData = {
+    const fullCompleteData = {
       selectedWeekKey: 'semana1',
       dayStates: {},
       teamMembers: [
@@ -326,63 +267,49 @@
       weeks: {
         semana1: {
           segunda: [
-            { id: "s1_seg_1", name: "Bernadette", horario: "08:00", horarioFim: "10:30", hours: 10, value: 200, pay: "transfer", mensal: true, workers: ["Lorruama", "Suzana", "Márcio"], expanded: true },
-            { id: "s1_seg_2", name: "Bushra", horario: "10:45", horarioFim: "11:45", hours: 4, value: 84, pay: "transfer", mensal: true, workers: ["Lorruama"], expanded: true },
-            { id: "s1_seg_3", name: "Jessica", horario: "12:00", horarioFim: "13:30", hours: 3, value: 63, pay: "transfer", mensal: false, workers: [], expanded: true },
-            { id: "s1_seg_4", name: "Katrina", horario: "13:35", horarioFim: "14:50", hours: 5, value: 105, pay: "transfer", mensal: false, workers: [], expanded: true },
-            { id: "s1_seg_5", name: "Rachel Nova", horario: "15:00", horarioFim: "16:00", hours: 3.5, value: 73.5, pay: "cash", mensal: false, workers: [], expanded: true },
-            { id: "s1_seg_6", name: "Rachel Fazendinha", horario: "16:10", horarioFim: "17:10", hours: 3, value: 63, pay: "cash", mensal: false, workers: [], expanded: true },
-            { id: "s1_seg_7", name: "Jeanette", horario: "17:20", horarioFim: "18:20", hours: 2, value: 42, pay: "cash", mensal: false, workers: [], expanded: true }
+            { id: "s1_seg_1", name: "Bernadette", horario: "08:00", hours: 10, value: 200, pay: "transfer", workers: ["Lorruama", "Suzana", "Márcio"], expanded: true },
+            { id: "s1_seg_2", name: "Bushra", horario: "10:45", hours: 4, value: 84, pay: "transfer", workers: ["Lorruama"], expanded: true },
+            { id: "s1_seg_3", name: "Jessica", horario: "12:00", hours: 3, value: 63, pay: "transfer", workers: [], expanded: true },
+            { id: "s1_seg_4", name: "Katrina", horario: "13:35", hours: 5, value: 105, pay: "transfer", workers: [], expanded: true },
+            { id: "s1_seg_5", name: "Rachel Nova", horario: "15:00", hours: 3.5, value: 73.5, pay: "cash", workers: [], expanded: true },
+            { id: "s1_seg_6", name: "Rachel Fazendinha", horario: "16:10", hours: 3, value: 63, pay: "cash", workers: [], expanded: true },
+            { id: "s1_seg_7", name: "Jeanette", horario: "17:20", hours: 2, value: 42, pay: "cash", workers: [], expanded: true }
           ],
-          terca: [], quarta: [], quinta: [],
-          sexta: [{ id: "s1_sex_1", name: "Bernadette", horario: "08:00", horarioFim: "10:30", hours: 10, value: 200, pay: "transfer", mensal: true, workers: ["Lorruama"], expanded: true }]
+          terca: [
+            { id: "s1_ter_1", name: "Rhiannon", horario: "08:00", hours: 4, value: 84, pay: "cash", workers: [], expanded: true },
+            { id: "s1_ter_2", name: "Sasha", horario: "09:10", hours: 3, value: 63, pay: "cash", workers: [], expanded: true }
+          ],
+          quarta: [
+            { id: "s1_qua_1", name: "Phoebe", horario: "08:00", hours: 3, value: 63, pay: "cash", workers: [], expanded: true }
+          ],
+          quinta: [],
+          sexta: [
+            { id: "s1_sex_1", name: "Bernadette", horario: "08:00", hours: 10, value: 200, pay: "transfer", workers: ["Lorruama"], expanded: true }
+          ]
         },
         semana2: {
           segunda: [
-            { id: "s2_seg_1", name: "Bernadette", horario: "08:00", horarioFim: "10:30", hours: 10, value: 200, pay: "transfer", mensal: true, workers: ["Lorruama", "Suzana", "Márcio"], expanded: true },
-            { id: "s2_seg_2", name: "Bushra", horario: "10:45", horarioFim: "11:45", hours: 4, value: 84, pay: "transfer", mensal: true, workers: ["Lorruama"], expanded: true },
-            { id: "s2_seg_3", name: "Jessica", horario: "12:00", horarioFim: "13:00", hours: 3, value: 63, pay: "transfer", mensal: false, workers: [], expanded: true },
-            { id: "s2_seg_4", name: "Katrina", horario: "13:10", horarioFim: "14:30", hours: 5, value: 105, pay: "transfer", mensal: false, workers: [], expanded: true },
-            { id: "s2_seg_5", name: "Rachel Nova", horario: "14:40", horarioFim: "15:40", hours: 3.5, value: 73.5, pay: "cash", mensal: false, workers: [], expanded: true },
-            { id: "s2_seg_6", name: "Rachel Fazendinha", horario: "15:50", horarioFim: "16:50", hours: 3, value: 63, pay: "cash", mensal: false, workers: [], expanded: true },
-            { id: "s2_seg_7", name: "Jacqueline", horario: "17:00", horarioFim: "18:30", hours: 6, value: 120, pay: "cash", mensal: false, workers: [], expanded: true }
+            { id: "s2_seg_1", name: "Bernadette", horario: "08:00", hours: 10, value: 200, pay: "transfer", workers: ["Lorruama", "Suzana", "Márcio"], expanded: true },
+            { id: "s2_seg_2", name: "Bushra", horario: "10:45", hours: 4, value: 84, pay: "transfer", workers: ["Lorruama"], expanded: true }
           ],
-          terca: [
-            { id: "s2_ter_1", name: "Rhiannon", horario: "08:00", horarioFim: "09:00", hours: 4, value: 84, pay: "cash", mensal: false, workers: [], expanded: true },
-            { id: "s2_ter_2", name: "Sasha", horario: "09:10", horarioFim: "10:10", hours: 3, value: 63, pay: "cash", mensal: false, workers: [], expanded: true },
-            { id: "s2_ter_3", name: "Phoebe", horario: "10:20", horarioFim: "11:20", hours: 3, value: 63, pay: "cash", mensal: false, workers: [], expanded: true }
-          ],
-          quarta: [], quinta: [], sexta: []
+          terca: [], quarta: [], quinta: [], sexta: []
         }
       }
     };
 
-    // Carrega instantaneamente do LocalStorage para nunca travar a tela
     let localSaved = localStorage.getItem('sm_cleaners_app_data');
-    let appData = localSaved ? JSON.parse(localSaved) : exactListData;
-    if (!appData.selectedWeekKey) appData.selectedWeekKey = 'semana1';
-    if (!appData.dayStates) appData.dayStates = {};
-    if (!appData.weeks) appData.weeks = exactListData.weeks;
+    let appData = localSaved ? JSON.parse(localSaved) : fullCompleteData;
+    if (!appData.weeks) appData.weeks = fullCompleteData.weeks;
 
-    // Renderiza imediatamente com os dados locais
     renderAll();
 
-    // Sincroniza com o Firebase em segundo plano de forma segura
     appDataRef.on('value', (snapshot) => {
       const val = snapshot.val();
       if (val && val.weeks) {
         appData = val;
-        if (!appData.selectedWeekKey) appData.selectedWeekKey = 'semana1';
-        if (!appData.dayStates) appData.dayStates = {};
-        if (!appData.weeks) appData.weeks = exactListData.weeks;
         localStorage.setItem('sm_cleaners_app_data', JSON.stringify(appData));
-        document.getElementById('sync-status').innerText = '🟢 Sincronizado em Tempo Real';
         renderAll();
-      } else {
-        appDataRef.set(exactListData);
       }
-    }, (error) => {
-      document.getElementById('sync-status').innerText = '🟡 Modo Local Ativo';
     });
 
     function saveData() {
@@ -394,17 +321,12 @@
       currentRoute = routeKey;
       localStorage.setItem('sm_cleaners_current_route', routeKey);
       document.getElementById('btn-rota-1').className = (routeKey === 'rota1') ? 'btn-route active' : 'btn-route';
-      document.getElementById('btn-rota-2').className = (routeKey === 'rota2') ? 'btn-route active' : 'btn-route';
+      document.getElementById('btn-route-2').className = (routeKey === 'rota2') ? 'btn-route active' : 'btn-route';
       appDataRef = db.ref(getDbPath(currentRoute));
-      
       appDataRef.once('value').then((snapshot) => {
         const val = snapshot.val();
-        if (val && val.weeks) {
-          appData = val;
-        } else {
-          appData = JSON.parse(JSON.stringify(exactListData));
-          saveData();
-        }
+        if (val && val.weeks) appData = val;
+        else { appData = JSON.parse(JSON.stringify(fullCompleteData)); saveData(); }
         renderAll();
       });
     }
@@ -414,21 +336,17 @@
       updateWeekSelectorUI();
       renderAgenda();
       renderTeamMembersEditor();
-      renderTeamSummary();
-      renderFinancialSummary();
-      renderSavedVisits();
     }
 
     function updateCycleLabel() {
-      document.getElementById('current-cycle-label').innerText = appData.selectedWeekKey === 'semana1' ? 'Semana 1' : appData.selectedWeekKey === 'semana2' ? 'Semana 2' : 'Outros / Mensal';
-      document.getElementById('banner-week-title').innerText = `Resumo Total da ${appData.selectedWeekKey === 'semana1' ? 'Semana 1' : appData.selectedWeekKey === 'semana2' ? 'Semana 2' : 'Outros/Mensal'}`;
+      document.getElementById('current-cycle-label').innerText = appData.selectedWeekKey === 'semana1' ? 'Semana 1' : appData.selectedWeekKey === 'semana2' ? 'Semana 2' : 'Outros';
+      document.getElementById('banner-week-title').innerText = `Resumo da ${appData.selectedWeekKey}`;
     }
 
     function updateWeekSelectorUI() {
       document.querySelectorAll('.week-selector button').forEach(btn => btn.classList.remove('active'));
       if (appData.selectedWeekKey === 'semana1') document.getElementById('sub-sem1').classList.add('active');
       if (appData.selectedWeekKey === 'semana2') document.getElementById('sub-sem2').classList.add('active');
-      if (appData.selectedWeekKey === 'outros') document.getElementById('sub-outros').classList.add('active');
     }
 
     function selectWeek(wk) {
@@ -445,24 +363,7 @@
     function formatHoursToHM(dec) {
       if (isNaN(dec) || dec <= 0) return "0h 00m";
       let mins = Math.round(dec * 60);
-      return `${Math.floor(mins / 60)}h ${mins % 60 < 10 ? '0' : ''}${mins % 60}m`;
-    }
-
-    function getCalculatedDate(weekKey, dayName, offset = 0) {
-      let base = new Date(baseSemana1Start);
-      let dayAdd = 0;
-      const dayOffsetMap = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 };
-      if (dayOffsetMap[dayName] !== undefined) dayAdd = dayOffsetMap[dayName];
-      if (weekKey === 'semana2') dayAdd += 7;
-      base.setDate(base.getDate() + dayAdd + (offset * 7));
-      let yyyy = base.getFullYear();
-      let mm = String(base.getMonth() + 1).padStart(2, '0');
-      let dd = String(base.getDate()).padStart(2, '0');
-      return { ISO: `${yyyy}-${mm}-${dd}`, formatted: `${dd}/${mm}/${yyyy}` };
-    }
-
-    function toggleDayExpand(dayKey) {
-      const col = document.getElementById(`day_col_${dayKey}`);
+      return `${Math.floor(mins / 60)}h${mins % 60 < 10 ? '0' : ''}${mins \% 60}m`; }  function toggleDayExpand(dayKey) { const col = document.getElementById(`day_col_${dayKey}`);
       if (col) {
         col.classList.toggle('day-expanded');
         col.classList.toggle('day-collapsed');
@@ -485,9 +386,8 @@
     function renderAgenda() {
       const container = document.getElementById('days-container');
       container.innerHTML = '';
-      if (!appData.weeks) appData.weeks = exactListData.weeks;
       const wObj = appData.weeks[appData.selectedWeekKey] || {};
-      const dayKeys = (appData.selectedWeekKey === 'outros') ? ["outros"] : ["segunda", "terca", "quarta", "quinta", "sexta"];
+      const dayKeys = ["segunda", "terca", "quarta", "quinta", "sexta"];
       let totalH = 0, totalV = 0;
 
       dayKeys.forEach(day => {
@@ -496,170 +396,7 @@
         let dV = clients.reduce((acc, c) => acc + (parseFloat(c.value) || 0), 0);
         totalH += dH; totalV += dV;
 
-        let calcDate = getCalculatedDate(appData.selectedWeekKey, day, currentWeekOffset);
-        let titleDisplay = (day === "outros") ? "Clientes Mensais / Outros" : day.charAt(0).toUpperCase() + day.slice(1) + `-feira (${calcDate.formatted.slice(0,5)})`;
-        let isExp = appData.dayStates[`${appData.selectedWeekKey}_${day}`] === true;
-
-        let workerHoursDay = {};
-        clients.forEach(c => {
-          let assigned = c.workers || [];
-          if (assigned.length > 0) {
-            let hPerPerson = (parseFloat(c.hours) || 0) / assigned.length;
-            assigned.forEach(w => { workerHoursDay[w] = (workerHoursDay[w] || 0) + hPerPerson; });
-          }
-        });
-        let workerSummaryText = Object.keys(workerHoursDay).map(w => `<strong>${w}:</strong> ${formatHoursToHM(workerHoursDay[w])}`).join(' | ');
+        let isExp = appData.dayStates && appData.dayStates[`${appData.selectedWeekKey}_${day}`] === true;
 
         let html = `
-          <div class="day-column ${isExp ? 'day-expanded' : 'day-collapsed'}" id="day_col_${day}">
-            <div class="day-header" onclick="toggleDayExpand('${day}')">
-              <div class="day-title-container">
-                <span class="day-toggle-arrow">${isExp ? '▲' : '▼'}</span>
-                <span class="day-title">${titleDisplay}</span>
-              </div>
-              <span class="day-stats">${formatHoursToHM(dH)}</span>
-            </div>
-            <div class="day-content-area">
-              ${workerSummaryText ? `<div class="day-workers-summary">👥 <strong>Horas do dia:</strong> ${workerSummaryText}</div>` : ''}
-        `;
-
-        clients.forEach((c, idx) => {
-          let cardExp = c.expanded !== false;
-          let numWorkers = (c.workers || []).length;
-          let timePerPersonText = numWorkers > 0 ? `➔ ${formatHoursToHM((parseFloat(c.hours)||0)/numWorkers)} na casa (${numWorkers})` : '';
-
-          html += `
-            <div class="card ${cardExp ? 'expanded' : ''}" id="card_${day}_${idx}">
-              <div class="card-header" onclick="toggleCardExpand('${day}', ${idx})">
-                <div class="client-title-row">
-                  <span class="toggle-arrow">${cardExp ? '▲' : '▼'}</span>
-                  <span class="client-name">📍 ${c.name}</span>
-                </div>
-                <div class="actions">
-                  <span class="badge badge-${c.pay || 'cash'}">${c.pay || 'CASH'}</span>
-                  <button class="btn-icon" onclick="event.stopPropagation(); deleteClient('${day}', ${idx})" style="color:#ef4444;">✕</button>
-                </div>
-              </div>
-              <div class="card-details" style="${cardExp ? 'display:block;' : 'display:none;'}">
-                <div class="card-body">
-                  <span>⏱ <input type="number" class="card-input-inline" value="${c.hours}" onchange="updateClientField('${day}', ${idx}, 'hours', this.value)"> h | 
-                  £ <input type="number" class="card-input-inline" value="${c.value}" onchange="updateClientField('${day}', ${idx}, 'value', this.value)"></span>
-                  <span class="badge badge-${c.pay || 'cash'}" onclick="togglePayType('${day}', ${idx})">${c.pay || 'CASH'}</span>
-                </div>
-                ${timePerPersonText ? `<div class="time-per-person">${timePerPersonText}</div>` : ''}
-                <div class="workers-section">
-                  <span style="color:var(--text-muted);">Trabalhou nesta casa:</span>
-                  <div class="workers-list">
-                    ${appData.teamMembers.map(m => {
-                      const isAssigned = (c.workers || []).includes(m.name);
-                      return `<span class="worker-chip ${isAssigned ? 'selected' : ''}" onclick="toggleWorker('${day}',${idx},'${m.name}')">${m.name}</span>`;
-                    }).join('')}
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-        });
-        html += `</div></div>`;
-        container.innerHTML += html;
-      });
-
-      document.getElementById('banner-total-hours').innerText = formatHoursToHM(totalH);
-      document.getElementById('banner-total-value').innerText = `£${totalV.toFixed(2)}`;
-    }
-
-    function updateClientField(day, idx, field, val) {
-      appData.weeks[appData.selectedWeekKey][day][idx][field] = parseFloat(val) || 0;
-      saveData(); renderAll();
-    }
-
-    function togglePayType(day, idx) {
-      let c = appData.weeks[appData.selectedWeekKey][day][idx];
-      c.pay = (c.pay === 'cash') ? 'transfer' : 'cash';
-      saveData(); renderAll();
-    }
-
-    function toggleWorker(day, clientIdx, workerName) {
-      let client = appData.weeks[appData.selectedWeekKey][day][clientIdx];
-      if (!client.workers) client.workers = [];
-      let wIdx = client.workers.indexOf(workerName);
-      if (wIdx > -1) client.workers.splice(wIdx, 1);
-      else client.workers.push(workerName);
-      saveData(); renderAll();
-    }
-
-    function deleteClient(day, idx) {
-      if (confirm("Remover cliente?")) {
-        appData.weeks[appData.selectedWeekKey][day].splice(idx, 1);
-        saveData(); renderAll();
-      }
-    }
-
-    function openModalNovoCliente() { document.getElementById('modal-novo-cliente').style.display = 'flex'; }
-    function closeModalNovoCliente() { document.getElementById('modal-novo-cliente').style.display = 'none'; }
-    let modalSelectedDia = 'segunda';
-    function setModalDia(d, btn) {
-      modalSelectedDia = d;
-      document.querySelectorAll('#modal-dia-toggle button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-    function salvarNovoClienteModal() {
-      let name = document.getElementById('modal-cli-nome').value.trim();
-      if (!name) return alert("Digite o nome");
-      let hours = parseFloat(document.getElementById('modal-cli-hours').value) || 3;
-      let value = parseFloat(document.getElementById('modal-cli-value').value) || 63;
-      if (!appData.weeks[appData.selectedWeekKey][modalSelectedDia]) {
-        appData.weeks[appData.selectedWeekKey][modalSelectedDia] = [];
-      }
-      appData.weeks[appData.selectedWeekKey][modalSelectedDia].push({
-        name, hours, value, pay: 'cash', workers: [], expanded: true
-      });
-      saveData(); closeModalNovoCliente(); renderAll();
-    }
-
-    function renderTeamMembersEditor() {
-      const container = document.getElementById('team-members-editor');
-      container.innerHTML = '';
-      appData.teamMembers.forEach((m, idx) => {
-        container.innerHTML += `<div style="padding:6px; background:#0f172a; margin-bottom:6px; border-radius:6px;"><strong>${m.name}</strong> - £${m.rate}/h</div>`;
-      });
-    }
-
-    function addTeamMember() {
-      let name = prompt("Nome:");
-      if (!name) return;
-      let rate = prompt("Taxa por hora (£):", "12.21");
-      appData.teamMembers.push({ name, rate: parseFloat(rate) || 0, isOwner: false });
-      saveData(); renderAll();
-    }
-
-    function renderTeamSummary() {
-      const summaryBody = document.getElementById('team-summary-body');
-      if (summaryBody) summaryBody.innerHTML = '';
-    }
-
-    function renderFinancialSummary() {
-      const daysDiv = document.getElementById('financial-summary-days');
-      if (daysDiv) daysDiv.innerHTML = '';
-    }
-
-    function renderSavedVisits() {}
-
-    function switchTab(tab) {
-      ['agenda', 'equipe', 'visitas', 'financeiro', 'backup'].forEach(t => {
-        document.getElementById(`tab-${t}`).style.display = (t === tab) ? 'block' : 'none';
-      });
-      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
-      event.target.classList.add('active');
-    }
-
-    function exportarBackupJSON() {
-      let blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
-      let a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `backup_sm_cleaners.json`;
-      a.click();
-    }
-  </script>
-</body>
-</html>
+          <div class="day-column
