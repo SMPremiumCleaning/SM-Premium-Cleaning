@@ -19,71 +19,112 @@
       --tag-cash: #b45309;
       --tag-mensal: #9333ea;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: var(--bg-color); color: var(--text-main); padding: 16px; padding-bottom: 50px; }
-    header { text-align: center; margin-bottom: 16px; }
+    body { background-color: var(--bg-color); color: var(--text-main); padding: 16px; padding-bottom: 60px; }
+
+    header { text-align: center; margin-bottom: 14px; }
     h1 { font-size: 22px; font-weight: 700; color: var(--primary); }
-    nav.tabs { display: flex; justify-content: space-around; background: #1e293b; padding: 6px; border-radius: 10px; margin-bottom: 16px; border: 1px solid var(--border-color); overflow-x: auto; }
-    nav.tabs button { flex: 1; padding: 10px; border: none; background: transparent; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--text-muted); border-radius: 8px; white-space: nowrap; }
-    nav.tabs button.active { color: #fff; background: var(--primary); }
+
+    nav.tabs { display: flex; justify-content: space-around; background: #1e293b; padding: 6px; border-radius: 10px; margin-bottom: 14px; border: 1px solid var(--border-color); overflow-x: auto; gap: 4px; }
+    nav.tabs button { flex: 1; padding: 10px 8px; border: none; background: transparent; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--text-muted); border-radius: 8px; white-space: nowrap; }
+    nav.tabs button.active { color: #0f172a; background: var(--primary); font-weight: 700; }
+
     .route-selector-bar { display: flex; background: #1e293b; padding: 6px; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--primary); gap: 6px; }
     .btn-route { flex: 1; padding: 10px; border: none; background: transparent; cursor: pointer; font-weight: 700; font-size: 13px; color: var(--text-muted); border-radius: 8px; text-align: center; }
     .btn-route.active { color: #0f172a; background: var(--primary); }
-    .controls-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-    .week-navigator { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 6px; }
-    .week-selector { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 10px; border-radius: 10px; border: 1px solid var(--border-color); }
+
+    .controls-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .week-navigator { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #1e293b; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-color); }
+    .week-nav-center { text-align: center; flex: 1; cursor: pointer; }
+    .week-nav-title { font-weight: 700; font-size: 13px; color: var(--primary); display: block; }
+    .week-nav-dates { font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px; }
+
+    .week-selector { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: #1e293b; padding: 8px; border-radius: 10px; border: 1px solid var(--border-color); }
     .btn-sub-tab { flex: 1; padding: 8px; border: 1px solid var(--border-color); background: #334155; color: #fff; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; text-align: center; }
-    .btn-sub-tab.active { background: var(--primary); color: #0f172a; }
-    .btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: #334155; cursor: pointer; font-size: 13px; color: #fff; font-weight: 600; }
-    .btn-primary { background: var(--primary); color: #0f172a; border: none; width: 100%; padding: 12px; font-size: 15px; font-weight: 700; border-radius: 8px; }
-    .week-total-banner { background: linear-gradient(135deg, #1e3a5f, #0f172a); border: 1px solid var(--primary); border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: center; }
-    .week-total-banner h3 { font-size: 14px; color: var(--primary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .btn-sub-tab.active { background: var(--primary); color: #0f172a; font-weight: 700; }
+
+    .btn { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: #334155; cursor: pointer; font-size: 12px; color: #fff; font-weight: 600; }
+    .btn-primary { background: var(--primary); color: #0f172a; border: none; width: 100%; padding: 12px; font-size: 15px; font-weight: 700; border-radius: 8px; cursor: pointer; }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
+
+    .week-total-banner { background: linear-gradient(135deg, #1e3a5f, #0f172a); border: 1px solid var(--primary); border-radius: 12px; padding: 14px; margin-bottom: 14px; text-align: center; }
+    .week-total-banner h3 { font-size: 13px; color: var(--primary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
     .week-total-banner .totals-row { display: flex; justify-content: space-around; font-size: 14px; margin-top: 8px; font-weight: bold; color: #fff; }
+
     .days-grid { display: flex; flex-direction: column; gap: 12px; }
-    .day-column { background: #1e293b; border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; transition: all 0.2s ease; }
-    .day-column.day-collapsed { padding-bottom: 14px; }
+    .day-column { background: #1e293b; border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; }
     .day-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
     .day-column.day-expanded .day-header { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
     .day-title-container { display: flex; align-items: center; gap: 8px; }
-    .day-title { font-weight: 700; font-size: 16px; color: var(--primary); }
+    .day-title { font-weight: 700; font-size: 15px; color: var(--primary); }
     .day-toggle-arrow { font-size: 12px; color: var(--primary); font-weight: bold; }
     .day-stats { font-size: 13px; color: var(--text-muted); font-weight: 600; }
     .day-content-area { display: none; }
     .day-column.day-expanded .day-content-area { display: block; }
+
     .card { background: #0f172a; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .client-title-row { display: flex; align-items: center; gap: 8px; }
-    .client-name { font-weight: 700; font-size: 15px; color: #fff; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 8px; }
+    .client-title-row { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+    .client-name { font-weight: 700; font-size: 15px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .toggle-arrow { font-size: 12px; color: var(--primary); font-weight: bold; }
+
     .card-details { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color); }
     .card.expanded .card-details { display: block; }
     .card.expanded { border-color: var(--primary); }
-    .actions { display: flex; gap: 4px; align-items: center; }
-    .btn-icon { border: 1px solid var(--border-color); background: #1e293b; cursor: pointer; font-size: 11px; color: var(--text-muted); width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+
+    .actions { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+    .btn-icon { border: 1px solid var(--border-color); background: #1e293b; cursor: pointer; font-size: 11px; color: var(--text-main); width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .btn-icon:disabled { opacity: 0.35; cursor: default; }
+
     .card-body { font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
-    .card-input-inline { width: 60px; background: #1e293b; border: 1px solid var(--border-color); color: #fff; padding: 4px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; text-align: center; }
+    .card-input-inline { width: 62px; background: #1e293b; border: 1px solid var(--border-color); color: #fff; padding: 4px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; text-align: center; }
+
     .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: white; text-transform: uppercase; cursor: pointer; }
     .badge-transfer { background-color: var(--tag-transfer); }
     .badge-cash { background-color: var(--tag-cash); }
+
+    .time-per-person-box { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; }
+    .time-per-person-title { color: var(--primary); font-weight: 700; margin-bottom: 4px; display: block; }
+    .worker-hour-line { color: #e2e8f0; font-size: 12px; margin-top: 2px; }
+
     .workers-section { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color); font-size: 12px; }
     .workers-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .worker-chip { background: #334155; color: #cbd5e1; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 600; }
-    .worker-chip.selected { background: var(--primary); color: #0f172a; }
-    .team-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    .team-table th, .team-table td { padding: 10px; border: 1px solid var(--border-color); text-align: left; font-size: 13px; }
-    .team-table th { background: #0f172a; color: var(--primary); }
+    .worker-chip { background: #334155; color: #cbd5e1; padding: 5px 9px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 600; }
+    .worker-chip.selected { background: var(--primary); color: #0f172a; font-weight: 700; }
+
     .section-box { background: #1e293b; border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px; }
+    .form-group { margin-bottom: 12px; }
+    .form-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; display: block; letter-spacing: 0.4px; }
+    .form-input, .form-textarea, .form-select { width: 100%; padding: 10px; background: #0f172a; border: 1px solid var(--border-color); border-radius: 8px; color: #fff; font-size: 14px; }
+    .form-textarea { min-height: 76px; resize: vertical; }
+    .form-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .form-col { flex: 1; }
+
+    .toggle-group { display: flex; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+    .toggle-btn { flex: 1; padding: 8px 6px; background: #0f172a; color: var(--text-muted); border: none; cursor: pointer; font-weight: 600; font-size: 12px; text-align: center; }
+    .toggle-btn.active { background: #1e3a5f; color: var(--primary); font-weight: 700; }
+
+    .counter-box { display: flex; align-items: center; justify-content: space-between; background: #0f172a; border: 1px solid var(--border-color); border-radius: 8px; padding: 6px 10px; }
+    .counter-btn { width: 30px; height: 30px; background: #1e293b; border: 1px solid var(--border-color); color: #fff; font-size: 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .counter-val { font-weight: 700; font-size: 15px; color: #fff; }
+
+    .bathroom-item { display: flex; justify-content: space-between; align-items: center; background: #0f172a; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; gap: 8px; }
+    .bathroom-label { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+    .sb-pills { display: flex; gap: 6px; }
+    .sb-pill { padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border-color); background: #1e293b; color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .sb-pill.active { background: var(--primary); color: #0f172a; border-color: var(--primary); }
+
+    .visit-card { background: #0f172a; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .visit-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .visit-title { font-size: 15px; font-weight: 700; color: var(--primary); }
+    .visit-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .visit-tag { background: #1e293b; border: 1px solid var(--border-color); color: #e2e8f0; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; }
+    .visit-note { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px; }
     .modal-content { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; width: 100%; max-width: 400px; }
     .modal-title { font-size: 18px; font-weight: bold; color: var(--primary); margin-bottom: 14px; text-align: center; }
-    .form-group { margin-bottom: 14px; }
-    .form-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; display: block; }
-    .form-input { width: 100%; padding: 10px; background: #0f172a; border: 1px solid var(--border-color); border-radius: 6px; color: #fff; font-size: 14px; }
-    .form-row { display: flex; gap: 12px; margin-bottom: 14px; }
-    .form-col { flex: 1; }
-    .toggle-group { display: flex; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
-    .toggle-btn { flex: 1; padding: 8px; background: #0f172a; color: var(--text-muted); border: none; cursor: pointer; font-weight: 600; font-size: 13px; text-align: center; }
-    .toggle-btn.active { background: #1e3a5f; color: #38bdf8; font-weight: 700; }
   </style>
 
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -102,11 +143,11 @@
   </div>
 
   <nav class="tabs">
-    <button class="active" onclick="switchTab('agenda')">Agenda</button>
-    <button onclick="switchTab('equipe')">Equipe</button>
-    <button onclick="switchTab('visitas')">Visitas</button>
-    <button onclick="switchTab('financeiro')">Financeiro</button>
-    <button onclick="switchTab('backup')">Backup</button>
+    <button class="active" id="tab-btn-agenda" onclick="switchTab('agenda', this)">Agenda</button>
+    <button id="tab-btn-equipe" onclick="switchTab('equipe', this)">Equipe</button>
+    <button id="tab-btn-visitas" onclick="switchTab('visitas', this)">Visitas</button>
+    <button id="tab-btn-financeiro" onclick="switchTab('financeiro', this)">Financeiro</button>
+    <button id="tab-btn-backup" onclick="switchTab('backup', this)">Backup</button>
   </nav>
 
   <div id="modal-novo-cliente" class="modal-overlay">
@@ -119,46 +160,52 @@
       <div class="form-group">
         <label class="form-label">DIA DA SEMANA</label>
         <div class="toggle-group" id="modal-dia-toggle">
-          <button class="toggle-btn active" onclick="setModalDia('segunda', this)">Seg</button>
-          <button class="toggle-btn" onclick="setModalDia('terca', this)">Ter</button>
-          <button class="toggle-btn" onclick="setModalDia('quarta', this)">Qua</button>
-          <button class="toggle-btn" onclick="setModalDia('quinta', this)">Qui</button>
-          <button class="toggle-btn" onclick="setModalDia('sexta', this)">Sex</button>
+          <button type="button" class="toggle-btn active" onclick="setModalDia('segunda', this)">Seg</button>
+          <button type="button" class="toggle-btn" onclick="setModalDia('terca', this)">Ter</button>
+          <button type="button" class="toggle-btn" onclick="setModalDia('quarta', this)">Qua</button>
+          <button type="button" class="toggle-btn" onclick="setModalDia('quinta', this)">Qui</button>
+          <button type="button" class="toggle-btn" onclick="setModalDia('sexta', this)">Sex</button>
         </div>
       </div>
       <div class="form-row">
         <div class="form-col">
           <label class="form-label">DURAÇÃO (H)</label>
-          <input type="number" id="modal-cli-hours" class="form-input" value="3">
+          <input type="number" step="0.5" id="modal-cli-hours" class="form-input" value="3">
         </div>
         <div class="form-col">
           <label class="form-label">VALOR (£)</label>
-          <input type="number" id="modal-cli-value" class="form-input" value="63">
+          <input type="number" step="0.5" id="modal-cli-value" class="form-input" value="63">
         </div>
       </div>
       <div style="display: flex; gap: 10px; margin-top: 16px;">
-        <button class="btn" style="flex:1;" onclick="closeModalNovoCliente()">Cancelar</button>
-        <button class="btn btn-primary" style="flex:1;" onclick="salvarNovoClienteModal()">Salvar</button>
+        <button type="button" class="btn" style="flex:1;" onclick="closeModalNovoCliente()">Cancelar</button>
+        <button type="button" class="btn-primary" style="flex:1;" onclick="salvarNovoClienteModal()">Salvar</button>
       </div>
     </div>
   </div>
 
+  <!-- ABA AGENDA -->
   <div id="tab-agenda">
     <div class="controls-bar">
       <div class="week-navigator">
-        <button class="btn" onclick="changeWeekOffset(-1)">◄ Semana Anterior</button>
-        <span id="current-cycle-label" style="font-weight: bold; font-size: 13px; color: var(--primary);">Semana 1</span>
-        <button class="btn" onclick="changeWeekOffset(1)">Próxima Semana ►</button>
+        <button type="button" class="btn" onclick="changeWeekOffset(-1)">◄ Semana Anterior</button>
+        <div class="week-nav-center" onclick="resetWeekOffset()" title="Toque para voltar à semana atual">
+          <span class="week-nav-title" id="current-cycle-label">Semana Atual</span>
+          <span class="week-nav-dates" id="current-week-dates">--/-- a --/--</span>
+        </div>
+        <button type="button" class="btn" onclick="changeWeekOffset(1)">Próxima Semana ►</button>
       </div>
+
       <div class="week-selector">
-        <button class="btn-sub-tab active" id="sub-sem1" onclick="selectWeek('semana1')">Semana 1</button>
-        <button class="btn-sub-tab" id="sub-sem2" onclick="selectWeek('semana2')">Semana 2</button>
+        <button type="button" class="btn-sub-tab active" id="sub-sem1" onclick="selectWeek('semana1')">Semana 1</button>
+        <button type="button" class="btn-sub-tab" id="sub-sem2" onclick="selectWeek('semana2')">Semana 2</button>
       </div>
-      <button class="btn btn-primary" onclick="openModalNovoCliente()">+ Novo Agendamento</button>
+
+      <button type="button" class="btn-primary" onclick="openModalNovoCliente()">+ Novo Agendamento</button>
     </div>
 
     <div class="week-total-banner">
-      <h3 id="banner-week-title">Somatória Total da Semana</h3>
+      <h3 id="banner-week-title">Resumo da Semana 1</h3>
       <div class="totals-row">
         <span>⏱️ Horas: <strong id="banner-total-hours" style="color:var(--primary);">0h 00m</strong></span>
         <span>💰 Faturamento: <strong id="banner-total-value" style="color:var(--accent);">£0.00</strong></span>
@@ -168,34 +215,122 @@
     <div class="days-grid" id="days-container"></div>
   </div>
 
+  <!-- ABA EQUIPE -->
   <div id="tab-equipe" style="display:none;">
     <div class="section-box">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
         <h3 style="color: var(--primary); font-size: 16px;">👥 Gerenciar Funcionários</h3>
-        <button class="btn" onclick="addTeamMember()" style="font-size: 12px;">+ Adicionar Membro</button>
+        <button type="button" class="btn" onclick="addTeamMember()">+ Adicionar Membro</button>
       </div>
       <div id="team-members-editor"></div>
     </div>
   </div>
 
+  <!-- ABA VISITAS -->
   <div id="tab-visitas" style="display:none;">
     <div class="section-box">
-      <h3 style="color: var(--primary); margin-bottom: 12px;">Visitas Guardadas</h3>
-      <div id="saved-visits-list"><p style="color:var(--text-muted); font-size:13px;">Nenhuma visita guardada.</p></div>
+      <h3 style="color: var(--primary); font-size: 16px; margin-bottom: 14px;">🏡 Nova Visita / Orçamento</h3>
+
+      <div class="form-group">
+        <label class="form-label">NOME / ENDEREÇO DO CLIENTE</label>
+        <input type="text" id="visita-cliente" class="form-input" placeholder="Ex: Sarah - Kensington">
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label class="form-label">QUARTOS</label>
+          <div class="counter-box">
+            <button type="button" class="counter-btn" onclick="changeVisitCount('bedrooms', -1)">-</button>
+            <span class="counter-val" id="visita-bedrooms-val">2</span>
+            <button type="button" class="counter-btn" onclick="changeVisitCount('bedrooms', 1)">+</button>
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-label">BANHEIROS</label>
+          <div class="counter-box">
+            <button type="button" class="counter-btn" onclick="changeVisitBathrooms(-1)">-</button>
+            <span class="counter-val" id="visita-bathrooms-val">1</span>
+            <button type="button" class="counter-btn" onclick="changeVisitBathrooms(1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">TIPO DE CADA BANHEIRO (SHOWER OU BATH)</label>
+        <div id="visita-bathrooms-list"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label class="form-label">ESCRITÓRIO</label>
+          <div class="toggle-group" id="visita-office-group">
+            <button type="button" class="toggle-btn" onclick="setVisitBool('hasOffice', true, this)">Sim</button>
+            <button type="button" class="toggle-btn active" onclick="setVisitBool('hasOffice', false, this)">Não</button>
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-label">PET</label>
+          <div class="toggle-group" id="visita-pet-group">
+            <button type="button" class="toggle-btn" onclick="setVisitBool('hasPet', true, this)">Sim</button>
+            <button type="button" class="toggle-btn active" onclick="setVisitBool('hasPet', false, this)">Não</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label class="form-label">CRIANÇAS</label>
+          <div class="toggle-group" id="visita-children-group">
+            <button type="button" class="toggle-btn" onclick="setVisitBool('hasChildren', true, this)">Sim</button>
+            <button type="button" class="toggle-btn active" onclick="setVisitBool('hasChildren', false, this)">Não</button>
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-label">TRABALHA DE CASA (WFH)</label>
+          <div class="toggle-group" id="visita-wfh-group">
+            <button type="button" class="toggle-btn" onclick="setVisitBool('worksFromHome', true, this)">Sim</button>
+            <button type="button" class="toggle-btn active" onclick="setVisitBool('worksFromHome', false, this)">Não</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">TIPO DE PISO</label>
+        <input type="text" id="visita-floor" class="form-input" placeholder="Ex: Carpete nos quartos, madeira/porcelanato na sala e cozinha">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">PRIORIDADES DO CLIENTE</label>
+        <input type="text" id="visita-priorities" class="form-input" placeholder="Ex: Cozinha, banheiro principal, tirar pó das superfícies">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">OBSERVAÇÕES</label>
+        <textarea id="visita-notes" class="form-textarea" placeholder="Ex: Chave na caixinha, alergia a produtos fortes, estacionamento na rua..."></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="saveVisit()">Salvar Visita</button>
+    </div>
+
+    <div class="section-box">
+      <h3 style="color: var(--primary); font-size: 16px; margin-bottom: 12px;">📋 Visitas Salvas</h3>
+      <div id="saved-visits-list"><p style="color:var(--text-muted); font-size:13px;">Nenhuma visita salva ainda.</p></div>
     </div>
   </div>
 
+  <!-- ABA FINANCEIRO -->
   <div id="tab-financeiro" style="display:none;">
     <div class="section-box">
-      <h3 style="color: var(--primary); margin-bottom: 12px;">Resumo Financeiro</h3>
-      <div id="financial-summary-total"><p style="color:var(--text-muted); font-size:13px;">Financeiro operacional integrado.</p></div>
+      <h3 style="color: var(--primary); margin-bottom: 12px;">Resumo Financeiro da Semana</h3>
+      <div id="financial-summary-total"></div>
     </div>
   </div>
 
+  <!-- ABA BACKUP -->
   <div id="tab-backup" style="display:none;">
     <div class="section-box">
       <h3 style="color: var(--primary); margin-bottom: 12px;">Gerenciamento de Dados</h3>
-      <button onclick="exportarBackupJSON()" class="btn btn-primary">Salvar Backup (JSON)</button>
+      <button type="button" onclick="exportarBackupJSON()" class="btn-primary">Salvar Backup (JSON)</button>
     </div>
   </div>
 
@@ -213,8 +348,21 @@
     const db = firebase.database();
 
     let currentRoute = localStorage.getItem('sm_cleaners_current_route') || 'rota1';
-    let getDbPath = (route) => route === 'rota2' ? 'sm_cleaners_app_data_rota2' : 'sm_cleaners_app_data';
+    const getDbPath = (route) => route === 'rota2' ? 'sm_cleaners_app_data_rota2' : 'sm_cleaners_app_data';
     let appDataRef = db.ref(getDbPath(currentRoute));
+
+    // Segunda-feira da semana atual como base padrão
+    function getCurrentMonday() {
+      const now = new Date();
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const day = d.getDay(); // 0 = Dom, 1 = Seg...
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    const baseMonday = getCurrentMonday();
+    let currentWeekOffset = 0;
 
     const completeInitialData = {
       selectedWeekKey: 'semana1',
@@ -225,6 +373,7 @@
         { name: "Suzana", rate: 0, isOwner: true },
         { name: "Márcio", rate: 0, isOwner: true }
       ],
+      visits: [],
       weeks: {
         semana1: {
           segunda: [
@@ -258,25 +407,38 @@
       }
     };
 
-    let localSaved = localStorage.getItem('sm_cleaners_app_data');
-    let appData = localSaved ? JSON.parse(localSaved) : completeInitialData;
+    let localSaved = localStorage.getItem('sm_cleaners_app_data_' + currentRoute) || localStorage.getItem('sm_cleaners_app_data');
+    let appData = localSaved ? JSON.parse(localSaved) : JSON.parse(JSON.stringify(completeInitialData));
     if (!appData.weeks) appData.weeks = completeInitialData.weeks;
+    if (!appData.visits) appData.visits = [];
+    if (!appData.teamMembers) appData.teamMembers = completeInitialData.teamMembers;
 
-    // Renderiza instantaneamente sem travar
+    // Estado do formulário de Nova Visita
+    let visitForm = {
+      bedrooms: 2,
+      bathrooms: ["shower"],
+      hasOffice: false,
+      hasPet: false,
+      hasChildren: false,
+      worksFromHome: false
+    };
+
     renderAll();
 
-    // Sincroniza com Firebase de forma segura
     appDataRef.on('value', (snapshot) => {
       const val = snapshot.val();
       if (val && val.weeks) {
         appData = val;
-        localStorage.setItem('sm_cleaners_app_data', JSON.stringify(appData));
+        if (!appData.weeks) appData.weeks = completeInitialData.weeks;
+        if (!appData.visits) appData.visits = [];
+        if (!appData.teamMembers) appData.teamMembers = completeInitialData.teamMembers;
+        localStorage.setItem('sm_cleaners_app_data_' + currentRoute, JSON.stringify(appData));
         renderAll();
       }
     });
 
     function saveData() {
-      localStorage.setItem('sm_cleaners_app_data', JSON.stringify(appData));
+      localStorage.setItem('sm_cleaners_app_data_' + currentRoute, JSON.stringify(appData));
       appDataRef.set(appData);
     }
 
@@ -285,25 +447,76 @@
       localStorage.setItem('sm_cleaners_current_route', routeKey);
       document.getElementById('btn-rota-1').className = (routeKey === 'rota1') ? 'btn-route active' : 'btn-route';
       document.getElementById('btn-rota-2').className = (routeKey === 'rota2') ? 'btn-route active' : 'btn-route';
+
+      const cached = localStorage.getItem('sm_cleaners_app_data_' + currentRoute);
+      if (cached) {
+        appData = JSON.parse(cached);
+      }
+      renderAll();
+
       appDataRef = db.ref(getDbPath(currentRoute));
       appDataRef.once('value').then((snapshot) => {
         const val = snapshot.val();
-        if (val && val.weeks) appData = val;
-        else { appData = JSON.parse(JSON.stringify(completeInitialData)); saveData(); }
-        renderAll();
+        if (val && val.weeks) {
+          appData = val;
+          if (!appData.visits) appData.visits = [];
+          if (!appData.teamMembers) appData.teamMembers = completeInitialData.teamMembers;
+          localStorage.setItem('sm_cleaners_app_data_' + currentRoute, JSON.stringify(appData));
+          renderAll();
+        }
       });
     }
 
     function renderAll() {
-      updateCycleLabel();
+      updateWeekNavigationUI();
       updateWeekSelectorUI();
       renderAgenda();
       renderTeamMembersEditor();
+      renderBathroomsForm();
+      renderSavedVisits();
+      renderFinancialSummary();
     }
 
-    function updateCycleLabel() {
-      document.getElementById('current-cycle-label').innerText = appData.selectedWeekKey === 'semana1' ? 'Semana 1' : 'Semana 2';
-      document.getElementById('banner-week-title').innerText = `Resumo da ${appData.selectedWeekKey}`;
+    function getWeekStartDate(offset = 0) {
+      const d = new Date(baseMonday);
+      d.setDate(d.getDate() + (offset * 7));
+      return d;
+    }
+
+    function formatShortDate(dateObj) {
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      return `${dd}/${mm}`;
+    }
+
+    function updateWeekNavigationUI() {
+      const start = getWeekStartDate(currentWeekOffset);
+      const end = new Date(start);
+      end.setDate(start.getDate() + 4); // Segunda a Sexta
+
+      const labelEl = document.getElementById('current-cycle-label');
+      const datesEl = document.getElementById('current-week-dates');
+
+      if (currentWeekOffset === 0) labelEl.innerText = 'Semana Atual';
+      else if (currentWeekOffset < 0) labelEl.innerText = `${Math.abs(currentWeekOffset)} sem. atrás`;
+      else labelEl.innerText = `+${currentWeekOffset} sem. à frente`;
+
+      datesEl.innerText = `${formatShortDate(start)} – ${formatShortDate(end)}`;
+
+      const weekName = appData.selectedWeekKey === 'semana2' ? 'Semana 2' : 'Semana 1';
+      document.getElementById('banner-week-title').innerText = `Resumo da ${weekName} (${formatShortDate(start)} – ${formatShortDate(end)})`;
+    }
+
+    function changeWeekOffset(delta) {
+      currentWeekOffset += delta;
+      updateWeekNavigationUI();
+      renderAgenda();
+    }
+
+    function resetWeekOffset() {
+      currentWeekOffset = 0;
+      updateWeekNavigationUI();
+      renderAgenda();
     }
 
     function updateWeekSelectorUI() {
@@ -317,16 +530,12 @@
       renderAll();
     }
 
-    function changeWeekOffset(v) {
-      appData.selectedWeekKey = appData.selectedWeekKey === 'semana1' ? 'semana2' : 'semana1';
-      saveData();
-      renderAll();
-    }
-
     function formatHoursToHM(dec) {
       if (isNaN(dec) || dec <= 0) return "0h 00m";
       let mins = Math.round(dec * 60);
-      return `${Math.floor(mins / 60)}h ${mins % 60 < 10 ? '0' : ''}${mins % 60}m`;
+      let h = Math.floor(mins / 60);
+      let m = mins % 60;
+      return `${h}h ${m < 10 ? '0' : ''}${m}m`;
     }
 
     function toggleDayExpand(dayKey) {
@@ -350,27 +559,49 @@
       renderAgenda();
     }
 
+    function moveClient(day, idx, direction) {
+      const list = appData.weeks[appData.selectedWeekKey][day];
+      if (!list) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= list.length) return;
+
+      const temp = list[idx];
+      list[idx] = list[targetIdx];
+      list[targetIdx] = temp;
+
+      saveData();
+      renderAgenda();
+    }
+
     function renderAgenda() {
       const container = document.getElementById('days-container');
       container.innerHTML = '';
       const wObj = appData.weeks[appData.selectedWeekKey] || {};
       const dayKeys = ["segunda", "terca", "quarta", "quinta", "sexta"];
+      const dayOffsets = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 };
+      const weekStart = getWeekStartDate(currentWeekOffset);
+
       let totalH = 0, totalV = 0;
 
       dayKeys.forEach(day => {
         const clients = wObj[day] || [];
         let dH = clients.reduce((acc, c) => acc + (parseFloat(c.hours) || 0), 0);
         let dV = clients.reduce((acc, c) => acc + (parseFloat(c.value) || 0), 0);
-        totalH += dH; totalV += dV;
+        totalH += dH;
+        totalV += dV;
 
-        let isExp = appData.dayStates && appData.dayStates[`${appData.selectedWeekKey}_${day}`] !== false;
+        const dDate = new Date(weekStart);
+        dDate.setDate(weekStart.getDate() + dayOffsets[day]);
+        const titleDisplay = `${day.toUpperCase()} (${formatShortDate(dDate)}) (${clients.length})`;
+
+        let isExp = appData.dayStates && appData.dayStates[`${appData.selectedWeekKey}_${day}`] === true;
 
         let html = `
           <div class="day-column ${isExp ? 'day-expanded' : 'day-collapsed'}" id="day_col_${day}">
             <div class="day-header" onclick="toggleDayExpand('${day}')">
               <div class="day-title-container">
                 <span class="day-toggle-arrow">${isExp ? '▲' : '▼'}</span>
-                <span class="day-title">${day.toUpperCase()} (${clients.length})</span>
+                <span class="day-title">${titleDisplay}</span>
               </div>
               <span class="day-stats">${formatHoursToHM(dH)}</span>
             </div>
@@ -379,6 +610,20 @@
 
         clients.forEach((c, idx) => {
           let cardExp = c.expanded !== false;
+          const assignedWorkers = c.workers || [];
+          const totalClientHours = parseFloat(c.hours) || 0;
+          const hoursEach = assignedWorkers.length > 0 ? totalClientHours / assignedWorkers.length : 0;
+
+          let perPersonHtml = '';
+          if (assignedWorkers.length > 0) {
+            perPersonHtml = `
+              <div class="time-per-person-box">
+                <span class="time-per-person-title">⏱️ Horas por pessoa nesta casa (${assignedWorkers.length}):</span>
+                ${assignedWorkers.map(w => `<div class="worker-hour-line">• <strong>${w}</strong>: ${formatHoursToHM(hoursEach)}</div>`).join('')}
+              </div>
+            `;
+          }
+
           html += `
             <div class="card ${cardExp ? 'expanded' : ''}" id="card_${day}_${idx}">
               <div class="card-header" onclick="toggleCardExpand('${day}', ${idx})">
@@ -387,22 +632,25 @@
                   <span class="client-name">📍 ${c.name}</span>
                 </div>
                 <div class="actions">
-                  <span class="badge badge-${c.pay || 'cash'}">${c.pay || 'CASH'}</span>
-                  <button class="btn-icon" onclick="event.stopPropagation(); deleteClient('${day}', ${idx})" style="color:#ef4444;">✕</button>
+                  <button type="button" class="btn-icon" title="Subir" ${idx === 0 ? 'disabled' : ''} onclick="event.stopPropagation(); moveClient('${day}', ${idx}, -1)">▲</button>
+                  <button type="button" class="btn-icon" title="Descer" ${idx === clients.length - 1 ? 'disabled' : ''} onclick="event.stopPropagation(); moveClient('${day}', ${idx}, 1)">▼</button>
+                  <span class="badge badge-${c.pay || 'cash'}">${(c.pay || 'cash').toUpperCase()}</span>
+                  <button type="button" class="btn-icon" onclick="event.stopPropagation(); deleteClient('${day}', ${idx})" style="color:#ef4444;">✕</button>
                 </div>
               </div>
-              <div class="card-details" style="${cardExp ? 'display:block;' : 'display:none;'}">
+              <div class="card-details">
                 <div class="card-body">
-                  <span>⏱ <input type="number" class="card-input-inline" value="${c.hours}" onchange="updateClientField('${day}', ${idx}, 'hours', this.value)"> h | 
-                  £ <input type="number" class="card-input-inline" value="${c.value}" onchange="updateClientField('${day}', ${idx}, 'value', this.value)"></span>
-                  <span class="badge badge-${c.pay || 'cash'}" onclick="togglePayType('${day}', ${idx})">${c.pay || 'CASH'}</span>
+                  <span>⏱ <input type="number" step="0.5" class="card-input-inline" value="${c.hours}" onchange="updateClientField('${day}', ${idx}, 'hours', this.value)"> h |
+                  £ <input type="number" step="0.5" class="card-input-inline" value="${c.value}" onchange="updateClientField('${day}', ${idx}, 'value', this.value)"></span>
+                  <span class="badge badge-${c.pay || 'cash'}" onclick="togglePayType('${day}', ${idx})">${(c.pay || 'cash').toUpperCase()}</span>
                 </div>
+                ${perPersonHtml}
                 <div class="workers-section">
                   <span style="color:var(--text-muted);">Trabalhou nesta casa:</span>
                   <div class="workers-list">
                     ${appData.teamMembers.map(m => {
-                      const isAssigned = (c.workers || []).includes(m.name);
-                      return `<span class="worker-chip ${isAssigned ? 'selected' : ''}" onclick="toggleWorker('${day}',${idx},'${m.name}')">${m.name}</span>`;
+                      const isAssigned = assignedWorkers.includes(m.name);
+                      return `<span class="worker-chip ${isAssigned ? 'selected' : ''}" onclick="toggleWorker('${day}',${idx},'${m.name.replace(/'/g, "\\'")}')">${m.name}</span>`;
                     }).join('')}
                   </div>
                 </div>
@@ -410,6 +658,7 @@
             </div>
           `;
         });
+
         html += `</div></div>`;
         container.innerHTML += html;
       });
@@ -420,13 +669,17 @@
 
     function updateClientField(day, idx, field, val) {
       appData.weeks[appData.selectedWeekKey][day][idx][field] = parseFloat(val) || 0;
-      saveData(); renderAgenda();
+      saveData();
+      renderAgenda();
+      renderFinancialSummary();
     }
 
     function togglePayType(day, idx) {
       let c = appData.weeks[appData.selectedWeekKey][day][idx];
       c.pay = (c.pay === 'cash') ? 'transfer' : 'cash';
-      saveData(); renderAgenda();
+      saveData();
+      renderAgenda();
+      renderFinancialSummary();
     }
 
     function toggleWorker(day, clientIdx, workerName) {
@@ -435,13 +688,16 @@
       let wIdx = client.workers.indexOf(workerName);
       if (wIdx > -1) client.workers.splice(wIdx, 1);
       else client.workers.push(workerName);
-      saveData(); renderAgenda();
+      saveData();
+      renderAgenda();
     }
 
     function deleteClient(day, idx) {
       if (confirm("Remover cliente?")) {
         appData.weeks[appData.selectedWeekKey][day].splice(idx, 1);
-        saveData(); renderAgenda();
+        saveData();
+        renderAgenda();
+        renderFinancialSummary();
       }
     }
 
@@ -455,7 +711,7 @@
     }
     function salvarNovoClienteModal() {
       let name = document.getElementById('modal-cli-nome').value.trim();
-      if (!name) return alert("Digite o nome");
+      if (!name) return alert("Digite o nome do cliente.");
       let hours = parseFloat(document.getElementById('modal-cli-hours').value) || 3;
       let value = parseFloat(document.getElementById('modal-cli-value').value) || 63;
       if (!appData.weeks[appData.selectedWeekKey][modalSelectedDia]) {
@@ -464,17 +720,22 @@
       appData.weeks[appData.selectedWeekKey][modalSelectedDia].push({
         name, hours, value, pay: 'cash', workers: [], expanded: true
       });
-      saveData(); closeModalNovoCliente(); renderAgenda();
+      document.getElementById('modal-cli-nome').value = '';
+      saveData();
+      closeModalNovoCliente();
+      renderAgenda();
+      renderFinancialSummary();
     }
 
+    // EQUIPE
     function renderTeamMembersEditor() {
       const container = document.getElementById('team-members-editor');
       container.innerHTML = '';
       appData.teamMembers.forEach((m, idx) => {
         container.innerHTML += `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; background:#0f172a; margin-bottom:6px; border-radius:6px; border:1px solid var(--border-color);">
-            <span><strong>${m.name}</strong> (${m.isOwner ? 'Sócio' : '£' + m.rate + '/h'})</span>
-            <button onclick="deleteTeamMember(${idx})" style="background:none; border:none; color:#ef4444; font-weight:bold; cursor:pointer;">✕</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#0f172a; margin-bottom:6px; border-radius:8px; border:1px solid var(--border-color);">
+            <span><strong>${m.name}</strong> ${m.isOwner ? '(Sócio)' : '(£' + (m.rate || 0) + '/h)'}</span>
+            <button type="button" onclick="deleteTeamMember(${idx})" style="background:none; border:none; color:#ef4444; font-weight:bold; cursor:pointer; font-size:14px;">✕</button>
           </div>
         `;
       });
@@ -485,30 +746,195 @@
       if (!name) return;
       let rate = prompt("Taxa por hora (£/h):", "12.21");
       appData.teamMembers.push({ name: name.trim(), rate: parseFloat(rate) || 0, isOwner: false });
-      saveData(); renderTeamMembersEditor();
+      saveData();
+      renderTeamMembersEditor();
+      renderAgenda();
     }
 
     function deleteTeamMember(idx) {
-      if (confirm("Remover este membro?")) {
+      if (confirm("Remover este membro da equipe?")) {
         appData.teamMembers.splice(idx, 1);
-        saveData(); renderTeamMembersEditor();
+        saveData();
+        renderTeamMembersEditor();
+        renderAgenda();
       }
     }
 
-    function switchTab(tab) {
+    // VISITAS
+    function changeVisitCount(field, delta) {
+      visitForm[field] = Math.max(0, (visitForm[field] || 0) + delta);
+      document.getElementById(`visita-${field}-val`).innerText = visitForm[field];
+    }
+
+    function changeVisitBathrooms(delta) {
+      const nextLen = Math.max(0, visitForm.bathrooms.length + delta);
+      if (nextLen > visitForm.bathrooms.length) {
+        while (visitForm.bathrooms.length < nextLen) visitForm.bathrooms.push("shower");
+      } else {
+        visitForm.bathrooms = visitForm.bathrooms.slice(0, nextLen);
+      }
+      document.getElementById('visita-bathrooms-val').innerText = visitForm.bathrooms.length;
+      renderBathroomsForm();
+    }
+
+    function renderBathroomsForm() {
+      const listEl = document.getElementById('visita-bathrooms-list');
+      if (!listEl) return;
+      if (visitForm.bathrooms.length === 0) {
+        listEl.innerHTML = '<p style="font-size:12px; color:var(--text-muted);">Nenhum banheiro adicionado.</p>';
+        return;
+      }
+      listEl.innerHTML = visitForm.bathrooms.map((type, idx) => `
+        <div class="bathroom-item">
+          <span class="bathroom-label">Banheiro ${idx + 1}</span>
+          <div class="sb-pills">
+            <button type="button" class="sb-pill ${type === 'shower' ? 'active' : ''}" onclick="setBathroomType(${idx}, 'shower')">Shower</button>
+            <button type="button" class="sb-pill ${type === 'bath' ? 'active' : ''}" onclick="setBathroomType(${idx}, 'bath')">Bath</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setBathroomType(idx, type) {
+      visitForm.bathrooms[idx] = type;
+      renderBathroomsForm();
+    }
+
+    function setVisitBool(field, val, btn) {
+      visitForm[field] = val;
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function saveVisit() {
+      const client = document.getElementById('visita-cliente').value.trim();
+      if (!client) return alert("Informe o nome ou endereço do cliente.");
+
+      const newVisit = {
+        id: 'visit_' + Date.now(),
+        client,
+        bedrooms: visitForm.bedrooms,
+        bathrooms: [...visitForm.bathrooms],
+        hasOffice: visitForm.hasOffice,
+        hasPet: visitForm.hasPet,
+        hasChildren: visitForm.hasChildren,
+        worksFromHome: visitForm.worksFromHome,
+        floor: document.getElementById('visita-floor').value.trim(),
+        priorities: document.getElementById('visita-priorities').value.trim(),
+        notes: document.getElementById('visita-notes').value.trim(),
+        createdAt: new Date().toLocaleDateString('pt-BR')
+      };
+
+      if (!appData.visits) appData.visits = [];
+      appData.visits.unshift(newVisit);
+      saveData();
+
+      // Limpar campos
+      document.getElementById('visita-cliente').value = '';
+      document.getElementById('visita-floor').value = '';
+      document.getElementById('visita-priorities').value = '';
+      document.getElementById('visita-notes').value = '';
+      visitForm = { bedrooms: 2, bathrooms: ["shower"], hasOffice: false, hasPet: false, hasChildren: false, worksFromHome: false };
+      document.getElementById('visita-bedrooms-val').innerText = '2';
+      document.getElementById('visita-bathrooms-val').innerText = '1';
+      ['visita-office-group', 'visita-pet-group', 'visita-children-group', 'visita-wfh-group'].forEach(gid => {
+        const btns = document.querySelectorAll(`#${gid} .toggle-btn`);
+        if (btns.length === 2) {
+          btns[0].classList.remove('active');
+          btns[1].classList.add('active');
+        }
+      });
+
+      renderBathroomsForm();
+      renderSavedVisits();
+      alert("Visita salva com sucesso!");
+    }
+
+    function deleteVisit(visitId) {
+      if (!confirm("Excluir esta visita?")) return;
+      appData.visits = (appData.visits || []).filter(v => v.id !== visitId);
+      saveData();
+      renderSavedVisits();
+    }
+
+    function renderSavedVisits() {
+      const container = document.getElementById('saved-visits-list');
+      if (!container) return;
+      const visits = appData.visits || [];
+      if (visits.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Nenhuma visita salva ainda.</p>';
+        return;
+      }
+
+      container.innerHTML = visits.map(v => {
+        const baths = v.bathrooms || [];
+        const showerCount = baths.filter(b => b === 'shower').length;
+        const bathCount = baths.filter(b => b === 'bath').length;
+        const bathSummary = baths.length > 0
+          ? `${baths.length} banheiro(s) (${showerCount} Shower, ${bathCount} Bath)`
+          : '0 banheiros';
+
+        return `
+          <div class="visit-card">
+            <div class="visit-card-header">
+              <span class="visit-title">🏡 ${v.client}</span>
+              <button type="button" class="btn btn-danger" onclick="deleteVisit('${v.id}')">✕</button>
+            </div>
+            <div class="visit-tags">
+              <span class="visit-tag">🛏️ ${v.bedrooms} quarto(s)</span>
+              <span class="visit-tag">🚿 ${bathSummary}</span>
+              <span class="visit-tag">💼 Escritório: ${v.hasOffice ? 'Sim' : 'Não'}</span>
+              <span class="visit-tag">🐾 Pet: ${v.hasPet ? 'Sim' : 'Não'}</span>
+              <span class="visit-tag">👶 Crianças: ${v.hasChildren ? 'Sim' : 'Não'}</span>
+              <span class="visit-tag">🏠 WFH: ${v.worksFromHome ? 'Sim' : 'Não'}</span>
+            </div>
+            ${v.floor ? `<div class="visit-note"><strong style="color:#fff;">Piso:</strong> ${v.floor}</div>` : ''}
+            ${v.priorities ? `<div class="visit-note"><strong style="color:var(--accent);">Prioridades:</strong> ${v.priorities}</div>` : ''}
+            ${v.notes ? `<div class="visit-note"><strong style="color:#fff;">Observações:</strong> ${v.notes}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // FINANCEIRO
+    function renderFinancialSummary() {
+      const el = document.getElementById('financial-summary-total');
+      if (!el) return;
+      const wObj = appData.weeks[appData.selectedWeekKey] || {};
+      const dayKeys = ["segunda", "terca", "quarta", "quinta", "sexta"];
+      let cashTotal = 0, transferTotal = 0;
+
+      dayKeys.forEach(d => {
+        (wObj[d] || []).forEach(c => {
+          const val = parseFloat(c.value) || 0;
+          if ((c.pay || 'cash') === 'transfer') transferTotal += val;
+          else cashTotal += val;
+        });
+      });
+
+      const total = cashTotal + transferTotal;
+      el.innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>💵 Cash:</span><strong>£${cashTotal.toFixed(2)}</strong></div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>🏦 Transfer:</span><strong>£${transferTotal.toFixed(2)}</strong></div>
+        <div style="display:flex; justify-content:space-between; padding-top:8px; border-top:1px solid var(--border-color); color:var(--accent); font-size:16px;"><span>💰 Total:</span><strong>£${total.toFixed(2)}</strong></div>
+      `;
+    }
+
+    function switchTab(tab, btnEl) {
       ['agenda', 'equipe', 'visitas', 'financeiro', 'backup'].forEach(t => {
-        let el = document.getElementById(`tab-${t}`);
+        const el = document.getElementById(`tab-${t}`);
         if (el) el.style.display = (t === tab) ? 'block' : 'none';
       });
       document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
-      event.target.classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
     }
 
     function exportarBackupJSON() {
-      let blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
-      let a = document.createElement('a');
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `backup_sm_cleaners.json`;
+      a.download = `backup_sm_cleaners_${currentRoute}.json`;
       a.click();
     }
   </script>
